@@ -1,0 +1,366 @@
+<title>גמילה מחיתולים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: one reading column, a readiness checklist as the single interactive moment, stage strip, myth/fact pairs */
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --fg: #1d2a3a;
+  --muted: #5a6b80;
+  --line: #dce4ee;
+  --accent: #2f6fb3;
+  --accent-soft: #e3eefa;
+  --sun: #f2b632;
+  --sun-soft: #fff4d6;
+  --good: #2e8a5c;
+  --good-soft: #e1f3ea;
+  --warn: #b5541f;
+  --warn-soft: #fbe9de;
+  --font-display: "Rubik", "Arial Hebrew", system-ui, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121a24; --surface: #1a2532; --fg: #e6edf5; --muted: #9fb0c3; --line: #2c3b4c;
+    --accent: #7db3ea; --accent-soft: #1f3349; --sun: #f5c65a; --sun-soft: #3a3020;
+    --good: #6fd0a0; --good-soft: #193a2b; --warn: #f0a070; --warn-soft: #3d2a1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121a24; --surface: #1a2532; --fg: #e6edf5; --muted: #9fb0c3; --line: #2c3b4c;
+  --accent: #7db3ea; --accent-soft: #1f3349; --sun: #f5c65a; --sun-soft: #3a3020;
+  --good: #6fd0a0; --good-soft: #193a2b; --warn: #f0a070; --warn-soft: #3d2a1e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 1.125rem; line-height: 1.7;
+}
+.wrap {
+  max-width: 46rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+  display: flex; flex-direction: column; gap: 3.5rem;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.25; margin: 0; }
+h2 { font-size: 1.65rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+.eyebrow { font-family: var(--font-display); font-size: .85rem; font-weight: 500; color: var(--accent); letter-spacing: .04em; }
+
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+  padding-bottom: 2.5rem;
+  background: linear-gradient(180deg, var(--accent-soft), var(--bg));
+}
+.hero .inner {
+  max-width: 46rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 800; }
+.hero h1 span { color: var(--accent); }
+.hero .lead { font-size: 1.25rem; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: .75rem; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.fact b { font-family: var(--font-display); font-size: 1.35rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.fact small { font-size: .95rem; color: var(--muted); line-height: 1.4; }
+
+ul.clean { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+ul.clean li { padding-inline-start: 1.4rem; position: relative; }
+ul.clean li::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--sun); }
+
+/* checklist */
+.check {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;
+}
+.check-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.check-groups fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.check-groups legend { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: .35rem; color: var(--accent); }
+.check label { display: flex; gap: .55rem; align-items: flex-start; font-size: 1rem; line-height: 1.45; cursor: pointer; }
+.check input { width: 1.1rem; height: 1.1rem; margin-top: .2rem; accent-color: var(--accent); flex: none; }
+.check input:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.meter { height: 10px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s ease; }
+.result { border-radius: 10px; padding: .9rem 1rem; font-size: 1rem; line-height: 1.55; }
+.result.low { background: var(--sun-soft); }
+.result.mid { background: var(--accent-soft); }
+.result.high { background: var(--good-soft); }
+.result strong { font-family: var(--font-display); }
+.reset { align-self: flex-start; font: inherit; font-size: .95rem; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: .3rem .8rem; cursor: pointer; }
+.reset:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+/* stages */
+.stages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.stages li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding-bottom: 1.4rem; position: relative; }
+.stages li::after { content: ""; position: absolute; inset-inline-start: 1.2rem; top: 2.5rem; bottom: .2rem; width: 2px; background: var(--line); }
+.stages li:last-child::after { display: none; }
+.stages .n { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--font-display); font-weight: 700; display: grid; place-items: center; }
+.stages div { min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
+.stages p { color: var(--muted); font-size: 1.05rem; }
+
+/* do / avoid */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.duo > div { border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.duo .do { background: var(--good-soft); }
+.duo .avoid { background: var(--warn-soft); }
+.duo h3 { font-size: 1.1rem; }
+.duo .do h3 { color: var(--good); }
+.duo .avoid h3 { color: var(--warn); }
+.duo ul { margin: 0; padding-inline-start: 1.1rem; display: flex; flex-direction: column; gap: .45rem; font-size: 1.02rem; }
+
+/* myths */
+.myths { display: flex; flex-direction: column; gap: .75rem; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; }
+summary { cursor: pointer; font-weight: 700; font-family: var(--font-display); font-size: 1.05rem; list-style: none; display: flex; gap: .6rem; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "מיתוס"; font-size: .75rem; font-weight: 500; letter-spacing: .03em; color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: .05rem .45rem; flex: none; }
+summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 4px; }
+details p { margin-top: .6rem; color: var(--muted); font-size: 1.02rem; }
+
+.callout { background: var(--sun-soft); border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; }
+.note { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.25rem; }
+
+@media (max-width: 640px) {
+  .facts { grid-template-columns: 1fr; }
+  .check-groups { grid-template-columns: 1fr; }
+  .duo { grid-template-columns: 1fr; }
+  body { font-size: 1.06rem; }
+}
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
+</style>
+
+<div dir="rtl" lang="he">
+<header class="hero">
+  <div class="inner">
+    <span class="eyebrow">מידע פסיכו־חינוכי להורים</span>
+    <h1>גמילה מחיתולים <span>בקצב של הילד</span></h1>
+    <p class="lead">גמילה היא שלב התפתחותי, לא מבחן להורות. כשמבינים מה קורה לילד בגוף ובנפש, קל יותר ללוות אותו בסבלנות ובביטחון.</p>
+    <div class="facts">
+      <div class="fact"><b>18–36 חודשים</b><small>הטווח הנפוץ שבו מופיעים סימני מוכנות</small></div>
+      <div class="fact"><b>3–6 חודשים</b><small>משך תהליך גמילה יומית טיפוסי, כולל "תאונות"</small></div>
+      <div class="fact"><b>עד גיל 5–6</b><small>יובש בלילה יכול להגיע הרבה אחרי יובש ביום</small></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <span class="eyebrow">למה זה לא רק עניין טכני</span>
+  <h2>מה קורה לילד בזמן הגמילה</h2>
+  <p>כדי להיגמל, ילד צריך שלוש יכולות שמתפתחות בזמנים שונים: <strong>גופנית</strong> – שליטה בשרירי הסוגר והחזקת שתן לפרקי זמן ארוכים; <strong>קוגניטיבית</strong> – לזהות את התחושה, להבין מה היא אומרת ולתכנן ללכת לשירותים; <strong>רגשית</strong> – רצון לשתף פעולה ולהרגיש שהגוף "שלו".</p>
+  <p>בגיל שנתיים עד שלוש ילדים עסוקים מאוד בעצמאות ובשליטה ("אני לבד!", "לא!"). הגמילה נוגעת בדיוק בנקודה הזו: זה אחד התחומים הראשונים שבהם הילד באמת מחליט. לכן לחץ מבחוץ נוטה לייצר מאבק כוחות, ואילו תחושת בחירה ושליטה מקדמת שיתוף פעולה.</p>
+</section>
+
+<section>
+  <span class="eyebrow">בדיקה עצמית</span>
+  <h2>האם הילד מוכן?</h2>
+  <p>סמנו את מה שאתם רואים אצל הילד בשבועות האחרונים. אין ציון "נכון" – זו דרך להתבונן.</p>
+  <form class="check" id="readiness" onsubmit="event.preventDefault()">
+    <div class="check-groups">
+      <fieldset>
+        <legend>גוף</legend>
+        <label><input type="checkbox" id="r1"> נשאר יבש שעתיים ברציפות, או מתעורר יבש משנת צהריים</label>
+        <label><input type="checkbox" id="r2"> יציאות בשעות די קבועות</label>
+        <label><input type="checkbox" id="r3"> הולך, מתיישב וקם בעצמו</label>
+        <label><input type="checkbox" id="r4"> מצליח להוריד ולהעלות מכנס פשוט</label>
+      </fieldset>
+      <fieldset>
+        <legend>הבנה ותקשורת</legend>
+        <label><input type="checkbox" id="r5"> מראה או אומר כשהוא עושה פיפי או קקי</label>
+        <label><input type="checkbox" id="r6"> מבין ומבצע הוראה פשוטה בשני שלבים</label>
+        <label><input type="checkbox" id="r7"> יש לו מילים לתחושות האלה ("פיפי", "קקי")</label>
+        <label><input type="checkbox" id="r8"> מסתתר בפינה כשהוא עושה צרכים</label>
+      </fieldset>
+      <fieldset>
+        <legend>רגש ומוטיבציה</legend>
+        <label><input type="checkbox" id="r9"> מגלה עניין בשירותים או מחקה בני משפחה</label>
+        <label><input type="checkbox" id="r10"> מבקש להחליף חיתול רטוב או מלוכלך</label>
+        <label><input type="checkbox" id="r11"> רוצה "לעשות לבד" ונהנה מעצמאות</label>
+        <label><input type="checkbox" id="r12"> תקופה יחסית רגועה בבית, בלי שינויים גדולים</label>
+      </fieldset>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+    <div class="result low" id="result" role="status" aria-live="polite"></div>
+    <button type="button" class="reset" id="reset">נקה סימונים</button>
+  </form>
+</section>
+
+<section>
+  <span class="eyebrow">איך זה נראה בפועל</span>
+  <h2>שלבי התהליך</h2>
+  <ol class="stages">
+    <li><span class="n">1</span><div><h3>היכרות</h3><p>מספרים, קוראים ספר על גמילה, מכניסים סיר לבית בלי דרישה. הילד יכול לשבת עליו בבגדים, להושיב בובה, לראות מבוגרים בשירותים.</p></div></li>
+    <li><span class="n">2</span><div><h3>ישיבות קבועות</h3><p>מציעים לשבת על הסיר בזמנים טבעיים: אחרי השינה, אחרי ארוחה, לפני האמבטיה. כמה דקות בלבד. אם לא קרה כלום, זה בסדר.</p></div></li>
+    <li><span class="n">3</span><div><h3>מורידים חיתול ביום</h3><p>בוחרים תקופה רגועה של כמה ימים בבית. תחתונים או בלי כלום, כדי שהילד ירגיש את הרטיבות. מזכירים בעדינות ולא שואלים כל רבע שעה.</p></div></li>
+    <li><span class="n">4</span><div><h3>התבססות</h3><p>יוצאים מהבית עם בגדים להחלפה. "תאונות" צפויות לאורך שבועות ואף חודשים. מתאמים עם הגן כדי שתהיה שפה אחידה.</p></div></li>
+    <li><span class="n">5</span><div><h3>לילה</h3><p>יובש בלילה תלוי בעיקר בהבשלה של הגוף (הורמון שמפחית ייצור שתן בשינה ויכולת להתעורר מתחושת שלפוחית מלאה). לרוב אין טעם "לאמן" אותו. מורידים חיתול לילה כשהוא יבש בבוקר כמה שבועות ברצף.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">תפקיד ההורה</span>
+  <h2>מה עוזר ומה מקשה</h2>
+  <div class="duo">
+    <div class="do">
+      <h3>מה עוזר</h3>
+      <ul>
+        <li>טון רגוע ועובדתי: "אופס, פיפי יצא. בוא נחליף."</li>
+        <li>לתת בחירות קטנות: איזה סיר, איזה תחתונים, מי מוריד את המים</li>
+        <li>לשבח מאמץ ולא רק הצלחה: "הרגשת ובאת, כל הכבוד"</li>
+        <li>שגרה צפויה וזמני ישיבה קבועים</li>
+        <li>לשתות מים ולאכול סיבים כדי למנוע עצירות</li>
+        <li>לקחת הפסקה של כמה שבועות אם יש התנגדות חזקה</li>
+      </ul>
+    </div>
+    <div class="avoid">
+      <h3>מה מקשה</h3>
+      <ul>
+        <li>כעס, עונש, ביוש או השוואה לאחים וחברים</li>
+        <li>להשאיר ילד על הסיר עד ש"יצליח"</li>
+        <li>להתחיל בתקופה של שינוי: אח חדש, מעבר דירה, גן חדש</li>
+        <li>תגובה דרמטית לתאונה, גם בצחוק</li>
+        <li>פרסים גדולים שהופכים את הגמילה לעסקה</li>
+        <li>חזרה לחיתול כעונש</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">עידוד ופרסים</span>
+  <h2>חיזוקים: איך משתמשים בהם נכון</h2>
+  <p>חיזוק חיובי הוא חלק מרוב השיטות שנבדקו במחקר, והוא עובד טוב יותר מתיקון או מלחץ. השאלה היא לא אם לחזק, אלא איך: קטן, מיד, ועם הפסקה הדרגתית.</p>
+  <div class="duo">
+    <div class="do">
+      <h3>חיזוק שעוזר</h3>
+      <ul>
+        <li><strong>תשומת לב:</strong> חיוך, "הרגשת ובאת לבד!", לספר לסבתא בטלפון. לרוב הילדים זה החיזוק החזק ביותר.</li>
+        <li><strong>לחזק את השלבים בדרך:</strong> ישיבה על הסיר, "יש לי פיפי", הורדת מכנס לבד. לא רק את ההצלחה.</li>
+        <li><strong>מיד ובאופן ספציפי:</strong> מדבקה עכשיו, על לוח שהילד רואה. "נקנה משהו בסוף השבוע" לא אומר כלום בגיל שנתיים.</li>
+        <li><strong>קטן ופשוט:</strong> מדבקה, חותמת, ריקוד ניצחון, הזכות ללחוץ על הורדת המים.</li>
+      </ul>
+    </div>
+    <div class="avoid">
+      <h3>חיזוק שמקשה</h3>
+      <ul>
+        <li><strong>פרסים גדולים</strong>, כמו צעצוע על כל פיפי. הם מעלים את המתח ומקשים להפסיק אחר כך.</li>
+        <li><strong>לקחת חיזוק בחזרה</strong> אחרי תאונה, או להוריד מדבקה מהלוח. זה עונש בתחפושת.</li>
+        <li><strong>חיזוק על יובש בלילה.</strong> זה לא בשליטת הילד, ולילה רטוב הופך לכישלון.</li>
+        <li><strong>שבחים מוגזמים בכל פעם.</strong> אצל ילדים מתנגדים זה עלול להגביר התנגדות. טון ענייני ורגוע מתאים להם יותר.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>מתי מפסיקים</h3>
+  <p>כשהשירותים הופכים להרגל, מרווחים את החיזוקים בהדרגה: קודם מדבקה על כל הצלחה, אחר כך רק על מה שעדיין קשה (למשל קקי או שירותים מחוץ לבית), ובסוף מילה טובה מדי פעם. בשלב הזה הנוחות והעצמאות כבר מחזקות את הילד בעצמן.</p>
+  <div class="callout">
+    <ul class="clean">
+      <li>יש ילדים שלוח מדבקות לא מעניין אותם בכלל, וזה בסדר. לא כל ילד צריך חיזוק מוחשי.</li>
+      <li>החשש שפרסים "הורסים מוטיבציה פנימית" פחות רלוונטי כאן: זו מיומנות שמחזקת את עצמה, והחיזוק רק עוזר לה להתחיל.</li>
+      <li>כשיש אח גדול, תנו גם לו תפקיד, למשל להיות ה"מעודד", כדי למנוע קנאה.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">מצבים שכיחים</span>
+  <h2>כשזה לא הולך חלק</h2>
+  <h3>נסיגה אחרי תקופה של הצלחה</h3>
+  <p>שכיחה מאוד סביב לידת אח, מעבר, מחלה או מתח בבית. הילד לא "עושה דווקא": כשהעומס הרגשי עולה, מיומנויות חדשות נחלשות. מחזירים שגרה, מוסיפים קרבה ותשומת לב, ולא מבטאים אכזבה. ברוב המקרים זה חולף תוך כמה שבועות.</p>
+  <h3>פחד מהשירותים או מקקי</h3>
+  <p>חלק מהילדים חוששים מרעש ההורדה, מהבור הגדול או מהתחושה של קקי שיוצא מהגוף ו"נעלם". אפשר להוריד מים אחרי שהילד יצא, להשתמש בסיר במקום אסלה, להניח שרפרף לרגליים ולדבר על זה בפשטות.</p>
+  <h3>עצירות והתאפקות</h3>
+  <p>ילד שחווה יציאה כואבת עלול להתאפק, מה שמגביר את העצירות ויוצר מעגל. כאן לא מתאמנים בכוח: מטפלים קודם בעצירות (תזונה, שתייה, ובמידת הצורך ייעוץ רפואי) ומורידים לחץ. לפעמים נכון לחזור זמנית לחיתול לצורך יציאות.</p>
+  <h3>"רוצה חיתול בשביל קקי"</h3>
+  <p>מצב שכיח. אפשר להסכים, ובהדרגה לבקש שהחלפת החיתול תהיה בשירותים, אחר כך לשבת על הסיר עם חיתול, ובהמשך לפתוח אותו.</p>
+</section>
+
+<section>
+  <span class="eyebrow">בודקים את מה שמספרים לנו</span>
+  <h2>מיתוסים נפוצים</h2>
+  <div class="myths">
+    <details><summary>ככל שמתחילים מוקדם יותר, מסיימים מוקדם יותר</summary><p>מחקרים מראים שהתחלה מוקדמת מאוד מאריכה לרוב את התהליך כולו. ילדים שמתחילים כשהם מוכנים נגמלים מהר יותר ועם פחות התנגדות.</p></details>
+    <details><summary>ילד שעדיין לא נגמל בגיל שלוש מפגר בהתפתחות</summary><p>הטווח הנורמלי רחב. בנים נגמלים בממוצע מעט מאוחר יותר מבנות, וזה תקין. מה שחשוב הוא ההתקדמות לאורך זמן, לא גיל מסוים.</p></details>
+    <details><summary>ילד שמרטיב בלילה פשוט עצלן</summary><p>הרטבת לילה עד גיל 5 נחשבת חלק מההתפתחות הרגילה, והיא קשורה בעיקר להבשלה גופנית ולגנטיקה. ילד לא שולט בה בכוח רצון, ולכן אסור להעניש עליה.</p></details>
+    <details><summary>אם הילד מתנגד, צריך להיות עקביים ולהמשיך בכל מחיר</summary><p>עקביות חשובה בשגרה ובתגובה, לא בהתעקשות. כשיש מאבק כוחות, הפסקה של כמה שבועות היא פעמים רבות הצעד היעיל ביותר.</p></details>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">מתי לפנות לייעוץ</span>
+  <h2>סימנים שכדאי להתייעץ</h2>
+  <div class="callout">
+    <p>כדאי לפנות לרופא הילדים, לאחות טיפת חלב או לפסיכולוג התפתחותי אם:</p>
+    <ul class="clean">
+      <li>אין כל התקדמות בגמילה היומית אחרי גיל 4</li>
+      <li>יש כאב בזמן מתן שתן או יציאה, דם, או עצירות מתמשכת</li>
+      <li>ילד שהיה יבש חודשים ארוכים חוזר להרטיב בלי סיבה ברורה</li>
+      <li>הרטבת לילה נמשכת אחרי גיל 6, או שהיא פוגעת בילד חברתית ורגשית</li>
+      <li>הנושא הפך למקור למתח, בושה או מאבק קבוע בבית</li>
+      <li>יש סימנים נוספים של מצוקה: פחדים, הסתגרות, שינויים בשינה או באכילה</li>
+    </ul>
+  </div>
+</section>
+
+<p class="note">המידע בדף זה הוא כללי ונועד להעשרה ולהדרכת הורים. הוא אינו מחליף אבחון או ייעוץ מקצועי מותאם לילד ולמשפחה.</p>
+
+</main>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('readiness');
+  var boxes = form.querySelectorAll('input[type=checkbox]');
+  var bar = document.getElementById('bar');
+  var out = document.getElementById('result');
+  var KEY = 'gmila-readiness';
+
+  function save() {
+    try {
+      var s = [].map.call(boxes, function (b) { return b.checked ? 1 : 0; }).join('');
+      localStorage.setItem(KEY, s);
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var s = localStorage.getItem(KEY) || '';
+      boxes.forEach(function (b, i) { b.checked = s[i] === '1'; });
+    } catch (e) {}
+  }
+  function update() {
+    var n = 0;
+    boxes.forEach(function (b) { if (b.checked) n++; });
+    bar.style.width = (n / boxes.length * 100) + '%';
+    var msg, cls;
+    if (n <= 4) {
+      cls = 'low';
+      msg = '<strong>' + n + ' מתוך ' + boxes.length + ':</strong> ייתכן שעוד מוקדם. זה זמן טוב להיכרות: ספרים, סיר בבית בלי דרישות, ושיחה פשוטה על השירותים. בדקו שוב בעוד חודש־חודשיים.';
+    } else if (n <= 8) {
+      cls = 'mid';
+      msg = '<strong>' + n + ' מתוך ' + boxes.length + ':</strong> מופיעים סימני מוכנות. אפשר להתחיל בשלבים 1–2: ישיבות קצרות על הסיר בזמנים קבועים, ולראות איך הילד מגיב.';
+    } else {
+      cls = 'high';
+      msg = '<strong>' + n + ' מתוך ' + boxes.length + ':</strong> נראה שהילד מוכן. בחרו כמה ימים רגועים בבית ונסו להוריד חיתול ביום. אם יש התנגדות חזקה, קחו הפסקה ונסו שוב בהמשך.';
+    }
+    out.className = 'result ' + cls;
+    out.innerHTML = msg;
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', function () { update(); save(); }); });
+  document.getElementById('reset').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    update(); save();
+  });
+  load();
+  update();
+})();
+</script>
