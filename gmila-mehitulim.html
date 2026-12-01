@@ -194,6 +194,30 @@ details.more[open] .close-txt { display: inline; }
 .comment-reply b { font-family: var(--font-display); font-size: .9rem; color: var(--accent); }
 .comments-empty { color: var(--muted); }
 
+/* questionnaire */
+.quiz { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.4rem; }
+.quiz fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.quiz legend { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; padding: 0; margin-bottom: .5rem; }
+.quiz .qn { color: var(--accent); font-variant-numeric: tabular-nums; margin-inline-end: .35rem; }
+.opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opt { position: relative; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt span { display: inline-block; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: .4rem .95rem; font-size: 1rem; line-height: 1.4; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.opt:hover span { border-color: var(--accent); }
+.opt input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+.opt input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+.quiz-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 1rem; }
+.quiz-progress { font-size: .95rem; color: var(--muted); }
+.quiz-foot .reset { align-self: auto; }
+.recs-wrap { display: flex; flex-direction: column; gap: .9rem; }
+.recs-wrap > h3 { font-size: 1.3rem; }
+.recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.rec { background: var(--accent-soft); border-radius: 14px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
+.rec h4 { margin: 0; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--accent); }
+.rec p { font-size: 1rem; line-height: 1.55; }
+.rec a { font-weight: 600; font-size: .98rem; margin-top: auto; }
+.consult-flag p { font-size: 1rem; }
+
 .callout { background: var(--sun-soft); border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; }
 .note { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.25rem; }
 
@@ -202,6 +226,7 @@ details.more[open] .close-txt { display: inline; }
   .check-groups { grid-template-columns: 1fr; }
   .duo { grid-template-columns: 1fr; }
   .domains { grid-template-columns: 1fr; }
+  .recs { grid-template-columns: 1fr; }
   body { font-size: 1.06rem; }
 }
 @media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
@@ -225,14 +250,77 @@ details.more[open] .close-txt { display: inline; }
 
 <main class="wrap">
 
-<section>
+<section id="quiz">
+  <span class="eyebrow">שאלון קצר</span>
+  <h2>מה מתאים לילד שלכם?</h2>
+  <p>חמש שאלות, ותקבלו את החלקים בעמוד שהכי רלוונטיים לכם עכשיו. התשובות נשארות רק אצלכם בדפדפן. אפשר גם <a href="#basics">לדלג ולקרוא הכל</a>.</p>
+  <form class="quiz" id="quiz-form" onsubmit="event.preventDefault()">
+    <fieldset>
+      <legend><span class="qn">1/5</span> בן או בת כמה הילד?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="age" id="age-u2" value="u2"><span>פחות משנתיים</span></label>
+        <label class="opt"><input type="radio" name="age" id="age-2-3" value="2-3"><span>שנתיים עד שלוש</span></label>
+        <label class="opt"><input type="radio" name="age" id="age-3-4" value="3-4"><span>שלוש עד ארבע</span></label>
+        <label class="opt"><input type="radio" name="age" id="age-4p" value="4p"><span>ארבע ומעלה</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="qn">2/5</span> איפה אתם בתהליך?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="stage" id="stage-notyet" value="notyet"><span>עוד לא התחלנו</span></label>
+        <label class="opt"><input type="radio" name="stage" id="stage-started" value="started"><span>התחלנו, עדיין עם חיתול חלק מהזמן</span></label>
+        <label class="opt"><input type="radio" name="stage" id="stage-daydry" value="daydry"><span>יבש ביום, לא בלילה</span></label>
+        <label class="opt"><input type="radio" name="stage" id="stage-regressed" value="regressed"><span>היה גמול וחזר אחורה</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="qn">3/5</span> מה הכי מאתגר עכשיו?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="issue" id="issue-unsure" value="unsure"><span>לא בטוחים שהוא מוכן</span></label>
+        <label class="opt"><input type="radio" name="issue" id="issue-resist" value="resist"><span>מתנגד או מסרב לשבת</span></label>
+        <label class="opt"><input type="radio" name="issue" id="issue-poop" value="poop"><span>פיפי בשירותים, קקי לא</span></label>
+        <label class="opt"><input type="radio" name="issue" id="issue-accidents" value="accidents"><span>"תאונות" חוזרות</span></label>
+        <label class="opt"><input type="radio" name="issue" id="issue-night" value="night"><span>הרטבה בלילה</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="qn">4/5</span> איך היציאות שלו?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="stool" id="stool-normal" value="normal"><span>רגילות ורכות</span></label>
+        <label class="opt"><input type="radio" name="stool" id="stool-hard" value="hard"><span>קשות או כואבות</span></label>
+        <label class="opt"><input type="radio" name="stool" id="stool-withhold" value="withhold"><span>מתאפק, פחות משלוש בשבוע</span></label>
+        <label class="opt"><input type="radio" name="stool" id="stool-smear" value="smear"><span>מריחות או לכלוך בתחתונים</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="qn">5/5</span> היה שינוי משמעותי לאחרונה?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="change" id="change-none" value="none"><span>לא</span></label>
+        <label class="opt"><input type="radio" name="change" id="change-sibling" value="sibling"><span>אח או אחות חדשים</span></label>
+        <label class="opt"><input type="radio" name="change" id="change-move" value="move"><span>מעבר דירה או גן</span></label>
+        <label class="opt"><input type="radio" name="change" id="change-stress" value="stress"><span>מתח או משבר בבית</span></label>
+      </div>
+    </fieldset>
+    <div class="quiz-foot">
+      <span class="quiz-progress" id="quiz-progress" aria-live="polite"></span>
+      <button type="button" class="reset" id="quiz-reset">התחלה מחדש</button>
+    </div>
+  </form>
+  <div class="recs-wrap" id="quiz-result" aria-live="polite" hidden>
+    <h3>מה מתאים לכם עכשיו</h3>
+    <div class="recs" id="quiz-recs"></div>
+    <div class="callout consult-flag" id="quiz-consult" hidden></div>
+  </div>
+</section>
+
+<section id="basics">
   <span class="eyebrow">למה זה לא רק עניין טכני</span>
   <h2>מה קורה לילד בזמן הגמילה</h2>
   <p>כדי להיגמל, ילד צריך שלוש יכולות שמתפתחות בזמנים שונים: <strong>גופנית</strong> – שליטה בשרירי הסוגר והחזקת שתן לפרקי זמן ארוכים; <strong>קוגניטיבית</strong> – לזהות את התחושה, להבין מה היא אומרת ולתכנן ללכת לשירותים; <strong>רגשית</strong> – רצון לשתף פעולה ולהרגיש שהגוף "שלו".</p>
   <p>בגיל שנתיים עד שלוש ילדים עסוקים מאוד בעצמאות ובשליטה ("אני לבד!", "לא!"). הגמילה נוגעת בדיוק בנקודה הזו: זה אחד התחומים הראשונים שבהם הילד באמת מחליט. לכן לחץ מבחוץ נוטה לייצר מאבק כוחות, ואילו תחושת בחירה ושליטה מקדמת שיתוף פעולה.</p>
 </section>
 
-<section>
+<section id="ready">
   <span class="eyebrow">בדיקה עצמית</span>
   <h2>האם הילד מוכן?</h2>
   <p>סמנו את מה שאתם רואים אצל הילד בשבועות האחרונים. אין ציון "נכון" – זו דרך להתבונן.</p>
@@ -266,7 +354,7 @@ details.more[open] .close-txt { display: inline; }
   </form>
 </section>
 
-<section>
+<section id="stages">
   <span class="eyebrow">איך זה נראה בפועל</span>
   <h2>שלבי התהליך</h2>
   <ol class="stages">
@@ -274,11 +362,11 @@ details.more[open] .close-txt { display: inline; }
     <li><span class="n">2</span><div><h3>ישיבות קבועות</h3><p>מציעים לשבת על הסיר בזמנים טבעיים: אחרי השינה, אחרי ארוחה, לפני האמבטיה. כמה דקות בלבד. אם לא קרה כלום, זה בסדר.</p></div></li>
     <li><span class="n">3</span><div><h3>מורידים חיתול ביום</h3><p>בוחרים תקופה רגועה של כמה ימים בבית. תחתונים או בלי כלום, כדי שהילד ירגיש את הרטיבות. מזכירים בעדינות ולא שואלים כל רבע שעה.</p></div></li>
     <li><span class="n">4</span><div><h3>התבססות</h3><p>יוצאים מהבית עם בגדים להחלפה. "תאונות" צפויות לאורך שבועות ואף חודשים. מתאמים עם הגן כדי שתהיה שפה אחידה.</p></div></li>
-    <li><span class="n">5</span><div><h3>לילה</h3><p>יובש בלילה תלוי בעיקר בהבשלה של הגוף (הורמון שמפחית ייצור שתן בשינה ויכולת להתעורר מתחושת שלפוחית מלאה). לרוב אין טעם "לאמן" אותו. מורידים חיתול לילה כשהוא יבש בבוקר כמה שבועות ברצף.</p></div></li>
+    <li id="night"><span class="n">5</span><div><h3>לילה</h3><p>יובש בלילה תלוי בעיקר בהבשלה של הגוף (הורמון שמפחית ייצור שתן בשינה ויכולת להתעורר מתחושת שלפוחית מלאה). לרוב אין טעם "לאמן" אותו. מורידים חיתול לילה כשהוא יבש בבוקר כמה שבועות ברצף.</p></div></li>
   </ol>
 </section>
 
-<section>
+<section id="helps">
   <span class="eyebrow">תפקיד ההורה</span>
   <h2>מה עוזר ומה מקשה</h2>
   <div class="duo">
@@ -307,7 +395,7 @@ details.more[open] .close-txt { display: inline; }
   </div>
 </section>
 
-<section>
+<section id="reinforce">
   <span class="eyebrow">עידוד ופרסים</span>
   <h2>חיזוקים: איך משתמשים בהם נכון</h2>
   <p>חיזוק חיובי הוא חלק מרוב השיטות שנבדקו במחקר, והוא עובד טוב יותר מתיקון או מלחץ. השאלה היא לא אם לחזק, אלא איך: קטן, מיד, ועם הפסקה הדרגתית.</p>
@@ -345,13 +433,13 @@ details.more[open] .close-txt { display: inline; }
 <section>
   <span class="eyebrow">מצבים שכיחים</span>
   <h2>כשזה לא הולך חלק</h2>
-  <h3>נסיגה אחרי תקופה של הצלחה</h3>
+  <h3 id="regression">נסיגה אחרי תקופה של הצלחה</h3>
   <p>שכיחה מאוד סביב לידת אח, מעבר, מחלה או מתח בבית. הילד לא "עושה דווקא": כשהעומס הרגשי עולה, מיומנויות חדשות נחלשות. מחזירים שגרה, מוסיפים קרבה ותשומת לב, ולא מבטאים אכזבה. ברוב המקרים זה חולף תוך כמה שבועות.</p>
-  <h3>פחד מהשירותים או מקקי</h3>
+  <h3 id="fear">פחד מהשירותים או מקקי</h3>
   <p>חלק מהילדים חוששים מרעש ההורדה, מהבור הגדול או מהתחושה של קקי שיוצא מהגוף ו"נעלם". אפשר להוריד מים אחרי שהילד יצא, להשתמש בסיר במקום אסלה, להניח שרפרף לרגליים ולדבר על זה בפשטות.</p>
-  <h3>עצירות והתאפקות</h3>
+  <h3 id="withholding">עצירות והתאפקות</h3>
   <p>ילד שחווה יציאה כואבת עלול להתאפק, מה שמגביר את העצירות ויוצר מעגל. כאן לא מתאמנים בכוח: מטפלים קודם בעצירות (תזונה, שתייה, ובמידת הצורך ייעוץ רפואי) ומורידים לחץ. כשההתאפקות נמשכת חודשים, היא עלולה להתפתח לבריחות צואה. על כך בפרק <a href="#encopresis">מעגל ההתאפקות</a>.</p>
-  <h3>פיפי כבר בשירותים, קקי עדיין לא</h3>
+  <h3 id="poop">פיפי כבר בשירותים, קקי עדיין לא</h3>
   <p>זה אחד המצבים השכיחים ביותר בגמילה, ויכול להימשך כמה חודשים. במחקר שעקב אחרי 482 ילדים לאורך הגמילה, 22% (יותר מחמישית) עברו תקופה של חודש לפחות שבה עשו פיפי בשירותים אבל סירבו לעשות שם קקי (<a href="https://pubmed.ncbi.nlm.nih.gov/8989338/" target="_blank" rel="noopener">Taubman, 1997</a>). יש לזה כמה סיבות. קקי מגיע בתדירות נמוכה ופחות צפויה, ולכן יש פחות הזדמנויות לתרגל. הוא דורש לשבת זמן רב יותר, להירגע ולדחוף. ויש ילדים שמרגישים שמשהו "שלהם" יוצא ונעלם באסלה, או שזוכרים יציאה כואבת. לא מדובר בעקשנות, ואין סיבה לראות בזה כישלון של הגמילה.</p>
   <ul class="clean">
     <li><strong>מתזמנים:</strong> מציעים לשבת 15–30 דקות אחרי ארוחה, כשהמעי פעיל באופן טבעי, או בשעה שבה הילד בדרך כלל עושה קקי.</li>
@@ -459,7 +547,7 @@ details.more[open] .close-txt { display: inline; }
   </details>
 </section>
 
-<section>
+<section id="myths">
   <span class="eyebrow">בודקים את מה שמספרים לנו</span>
   <h2>מיתוסים נפוצים</h2>
   <div class="myths">
@@ -470,7 +558,7 @@ details.more[open] .close-txt { display: inline; }
   </div>
 </section>
 
-<section>
+<section id="consult">
   <span class="eyebrow">מתי לפנות לייעוץ</span>
   <h2>סימנים שכדאי להתייעץ</h2>
   <div class="callout">
@@ -572,8 +660,9 @@ details.more[open] .close-txt { display: inline; }
 (function () {
   var more = document.getElementById('encopresis-more');
   function openIfLinked() { if (location.hash === '#encopresis') more.open = true; }
-  document.querySelectorAll('a[href="#encopresis"]').forEach(function (a) {
-    a.addEventListener('click', function () { more.open = true; });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#encopresis"]');
+    if (a) more.open = true;
   });
   window.addEventListener('hashchange', openIfLinked);
   openIfLinked();
@@ -661,6 +750,108 @@ details.more[open] .close-txt { display: inline; }
       st.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב בעוד רגע.';
     }).then(function () { btn.disabled = false; });
   });
+})();
+(function () {
+  var form = document.getElementById('quiz-form');
+  var wrap = document.getElementById('quiz-result');
+  var recsEl = document.getElementById('quiz-recs');
+  var consultEl = document.getElementById('quiz-consult');
+  var prog = document.getElementById('quiz-progress');
+  var NAMES = ['age', 'stage', 'issue', 'stool', 'change'];
+  var KEY = 'gmila-quiz';
+
+  var CARDS = {
+    young:      { t: 'עוד מוקדם, וזה בסדר', p: 'מתחת לגיל שנתיים רוב הילדים עוד לא מוכנים. זה זמן טוב להיכרות: ספר על גמילה, סיר בבית בלי דרישות, וחיקוי של בני המשפחה.', href: '#stages', a: 'לשלבי התהליך' },
+    ready:      { t: 'בודקים מוכנות', p: 'סמנו את סימני המוכנות שאתם רואים. לא צריך את כולם: התמונה הכללית חשובה יותר ממספר.', href: '#ready', a: 'לבדיקת המוכנות' },
+    start:      { t: 'איך מתחילים', p: 'מתחילים בהיכרות ובישיבות קצרות על הסיר בזמנים קבועים, ורק אחר כך מורידים חיתול ביום, בתקופה רגועה.', href: '#stages', a: 'לשלבי התהליך' },
+    resist:     { t: 'כשהילד מתנגד', p: 'בגיל הזה הילד רוצה שליטה. בחירות קטנות, טון רגוע וחיזוק קטן ומיידי עובדים טוב יותר מלחץ. מאבק כוחות הוא סימן לקחת הפסקה של כמה שבועות.', href: '#reinforce', a: 'לחיזוקים' },
+    helps:      { t: 'מה עוזר ומה מקשה', p: 'כעס, עונש והשוואה מאטים את התהליך. שגרה צפויה ושבח על מאמץ מקדמים אותו.', href: '#helps', a: 'לרשימה המלאה' },
+    poop:       { t: 'פיפי כן, קקי עדיין לא', p: 'מצב שכיח מאוד: יותר מחמישית מהילדים עוברים שלב כזה. מציעים לשבת אחרי ארוחה, עם שרפרף לרגליים, ומתקדמים בצעדים קטנים בלי מאבק.', href: '#poop', a: 'לסעיף המלא' },
+    accidents:  { t: '"תאונות" הן חלק מהדרך', p: 'בשלב ההתבססות תאונות צפויות לאורך שבועות ואף חודשים. מגיבים בקצרה ובשקט, ומזכירים ללכת בזמנים קבועים.', href: '#stages', a: 'לשלב ההתבססות' },
+    night:      { t: 'יובש בלילה מגיע מאוחר יותר', p: 'יובש בלילה תלוי בעיקר בהבשלה של הגוף, ולא בכוח רצון. אין טעם "לאמן" אותו או לחזק עליו.', href: '#night', a: 'לשלב הלילה' },
+    nightmyth:  { t: 'הרטבת לילה היא לא עצלנות', p: 'עד גיל 5 היא נחשבת חלק מההתפתחות הרגילה. לא מענישים עליה.', href: '#myths', a: 'למיתוסים' },
+    regress:    { t: 'נסיגה אחרי הצלחה', p: 'כשהעומס הרגשי עולה, מיומנויות חדשות נחלשות. מחזירים שגרה, מוסיפים קרבה ולא מבטאים אכזבה. לרוב זה חולף תוך כמה שבועות.', href: '#regression', a: 'לסעיף המלא' },
+    sibling:    { t: 'אח או אחות חדשים', p: 'תקופה כזו לא מתאימה להתחלה של גמילה, ונסיגה בה צפויה. תנו לילד הגדול תפקיד ותשומת לב משלו.', href: '#regression', a: 'לנסיגה אחרי הצלחה' },
+    withhold:   { t: 'עצירות והתאפקות', p: 'יציאה כואבת מובילה להתאפקות, וההתאפקות מגבירה את העצירות. מטפלים קודם בעצירות: שתייה, סיבים, ובמידת הצורך ייעוץ רפואי. לא מתאמנים בכוח.', href: '#withholding', a: 'לסעיף המלא' },
+    chapter:    { t: 'מעגל ההתאפקות', p: 'כשההתאפקות נמשכת, הצואה מצטברת ועלולה לדלוף לתחתונים. הפרק, שמבוסס על מאמר של ד"ר אסתר כהן, מסביר איך זה קורה ואיך מטפלים.', href: '#encopresis', a: 'לפרק המלא' }
+  };
+
+  function get(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : null; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function pick(a) {
+    var out = [];
+    function add(k) { if (out.indexOf(k) < 0) out.push(k); }
+    var older = a.age === '3-4' || a.age === '4p';
+    /* body comes first: constipation and soiling change everything else */
+    if (a.stool === 'smear') { add('chapter'); add('withhold'); }
+    if (a.stool === 'withhold') { add('withhold'); add('chapter'); }
+    if (a.stool === 'hard') { add('withhold'); if (older) add('chapter'); }
+    /* going backwards, or a big change at home, frames everything else */
+    if (a.stage === 'regressed') add('regress');
+    if (a.change === 'sibling') add('sibling');
+    else if (a.change === 'move' || a.change === 'stress') add('regress');
+    /* the main difficulty */
+    if (a.issue === 'poop') add('poop');
+    if (a.issue === 'resist') { add('resist'); add('helps'); }
+    if (a.issue === 'accidents') { add('accidents'); add('helps'); }
+    if (a.issue === 'night' || (a.stage === 'daydry' && a.issue !== 'poop')) { add('night'); add('nightmyth'); }
+    if (a.issue === 'unsure') { if (a.age === 'u2') add('young'); add('ready'); }
+    /* where they are */
+    if (a.stage === 'notyet') { if (a.age === 'u2') add('young'); else { add('ready'); add('start'); } }
+    if (a.stage === 'started') add('start');
+    if (!out.length) { add('start'); add('helps'); }
+    return out.slice(0, 4);
+  }
+
+  function consult(a) {
+    var why = [];
+    if (a.stool === 'smear' && a.age !== 'u2' && a.age !== '2-3') why.push('יש מריחות או לכלוך בתחתונים מגיל 3');
+    else if (a.stool === 'smear') why.push('יש מריחות או לכלוך בתחתונים');
+    if (a.stool === 'hard') why.push('היציאות קשות או כואבות');
+    if (a.stool === 'withhold') why.push('הילד מתאפק ויש פחות משלוש יציאות בשבוע');
+    if (a.age === '4p' && (a.stage === 'notyet' || a.stage === 'started')) why.push('אחרי גיל 4 עדיין אין יובש ביום');
+    return why;
+  }
+
+  function render() {
+    var a = {}, n = 0;
+    NAMES.forEach(function (k) { a[k] = get(k); if (a[k]) n++; });
+    prog.textContent = n < 5 ? 'ענית על ' + n + ' מתוך 5 שאלות' : 'ענית על כל השאלות. אפשר לשנות תשובה בכל רגע.';
+    if (n < 5) { wrap.hidden = true; return; }
+    recsEl.textContent = '';
+    pick(a).forEach(function (k) {
+      var c = CARDS[k], card = el('div', 'rec');
+      card.appendChild(el('h4', null, c.t));
+      card.appendChild(el('p', null, c.p));
+      var link = el('a', null, c.a + ' ←'); link.href = c.href;
+      card.appendChild(link);
+      recsEl.appendChild(card);
+    });
+    var why = consult(a);
+    consultEl.textContent = '';
+    if (why.length) {
+      consultEl.appendChild(el('p', null, 'כדאי להתייעץ עם איש מקצוע (רופא הילדים, אחות טיפת חלב או פסיכולוג), כי ' + why.join(' וגם ') + '.'));
+      var l = el('a', null, 'לסימנים שכדאי להתייעץ ←'); l.href = '#consult';
+      consultEl.appendChild(l);
+    }
+    consultEl.hidden = !why.length;
+    wrap.hidden = false;
+  }
+  function save() {
+    try { var o = {}; NAMES.forEach(function (k) { o[k] = get(k); }); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || '{}');
+      NAMES.forEach(function (k) { if (o[k]) { var i = document.getElementById(k + '-' + o[k]); if (i) i.checked = true; } });
+    } catch (e) {}
+  }
+  form.addEventListener('change', function () { render(); save(); });
+  document.getElementById('quiz-reset').addEventListener('click', function () {
+    form.reset(); save(); render();
+  });
+  load(); render();
 })();
 </script>
 </body>
