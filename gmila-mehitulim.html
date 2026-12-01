@@ -7,371 +7,234 @@
 <title>גמילה מחיתולים</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Frank+Ruhl+Libre:wght@300..900&family=Instrument+Sans:wght@400;500;600&family=Assistant:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap">
 <style>
-/* Layout: a reading column on paper; the encopresis chapter switches to ink ("from the inside"), its clinical case sits on camel.
-   Every figure is drawn from points: a calendar of childhood, the withholding cycle in the bowel, real counts as waffles.
-   Type: Fraunces / Frank Ruhl Libre settling from heavy to light; Instrument Sans / Assistant body; Assistant labels (the mono face has no Hebrew). */
+/* Layout: one reading column, a readiness checklist as the single interactive moment, stage strip, myth/fact pairs */
 :root {
-  --paper: #F2EFE8;
-  --paper-2: #E8E4DA;
-  --paper-fg: #15171C;
-  --paper-dim: #5C6068;
-  --paper-line: rgba(21, 23, 28, .14);
-  --ink: #0E1116;
-  --ink-2: #171C24;
-  --ink-fg: #ECE9E2;
-  --ink-dim: #959AA3;
-  --ink-line: rgba(236, 233, 226, .15);
-  --camel: #C4B6A2;
-  --camel-fg: #1E1B17;
-  --camel-dim: #4F473F;
-  --camel-line: rgba(30, 27, 23, .22);
-  --p-red: #E0482B;
-  --p-blue: #2A55E5;
-  --p-green: #1F8A5B;
-  --p-rose: #C42D6F;
-  --p-amber: #C9771A;
-  --i-mint: #6FE3C1;
-  --i-red: #FF5A43;
-  --i-blue: #8DB6FF;
-  --i-amber: #F4B740;
-  --c-green: #1D6B48;
-  --c-red: #B23A2A;
-  --f-display: "Fraunces", "Frank Ruhl Libre", "Times New Roman", serif;
-  --f-body: "Instrument Sans", "Assistant", "Arial Hebrew", system-ui, sans-serif;
-  --f-mono: "Assistant", "Arial Hebrew", system-ui, sans-serif;
-  --col: 44rem;
-  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --fg: #1d2a3a;
+  --muted: #5a6b80;
+  --line: #dce4ee;
+  --accent: #2f6fb3;
+  --accent-soft: #e3eefa;
+  --sun: #f2b632;
+  --sun-soft: #fff4d6;
+  --good: #2e8a5c;
+  --good-soft: #e1f3ea;
+  --warn: #b5541f;
+  --warn-soft: #fbe9de;
+  --font-display: "Rubik", "Arial Hebrew", system-ui, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0E1116; --paper-2: #171C24; --paper-fg: #ECE9E2; --paper-dim: #9A9FA8; --paper-line: rgba(236, 233, 226, .15);
-    --ink: #06080B; --ink-2: #10141A; --ink-fg: #ECE9E2; --ink-dim: #8E939B; --ink-line: rgba(236, 233, 226, .13);
-    --camel: #2F2921; --camel-fg: #EFE7DA; --camel-dim: #B9AD99; --camel-line: rgba(239, 231, 218, .18);
-    --p-red: #FF6A4F; --p-blue: #8DB6FF; --p-green: #6FE3C1; --p-rose: #FF8DB8; --p-amber: #F4B740;
-    --c-green: #7FD3A8; --c-red: #FF7A66;
+    --bg: #121a24; --surface: #1a2532; --fg: #e6edf5; --muted: #9fb0c3; --line: #2c3b4c;
+    --accent: #7db3ea; --accent-soft: #1f3349; --sun: #f5c65a; --sun-soft: #3a3020;
+    --good: #6fd0a0; --good-soft: #193a2b; --warn: #f0a070; --warn-soft: #3d2a1e;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0E1116; --paper-2: #171C24; --paper-fg: #ECE9E2; --paper-dim: #9A9FA8; --paper-line: rgba(236, 233, 226, .15);
-  --ink: #06080B; --ink-2: #10141A; --ink-fg: #ECE9E2; --ink-dim: #8E939B; --ink-line: rgba(236, 233, 226, .13);
-  --camel: #2F2921; --camel-fg: #EFE7DA; --camel-dim: #B9AD99; --camel-line: rgba(239, 231, 218, .18);
-  --p-red: #FF6A4F; --p-blue: #8DB6FF; --p-green: #6FE3C1; --p-rose: #FF8DB8; --p-amber: #F4B740;
-  --c-green: #7FD3A8; --c-red: #FF7A66;
+  --bg: #121a24; --surface: #1a2532; --fg: #e6edf5; --muted: #9fb0c3; --line: #2c3b4c;
+  --accent: #7db3ea; --accent-soft: #1f3349; --sun: #f5c65a; --sun-soft: #3a3020;
+  --good: #6fd0a0; --good-soft: #193a2b; --warn: #f0a070; --warn-soft: #3d2a1e;
   color-scheme: dark;
 }
-
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper); color: var(--paper-fg);
-  font-family: var(--f-body); font-size: 1.125rem; line-height: 1.75;
-  font-variant-numeric: lining-nums;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 1.125rem; line-height: 1.7;
 }
-
-/* grounds: one theme per band */
-.t-paper { --bg: var(--paper); --bg2: var(--paper-2); --fg: var(--paper-fg); --dim: var(--paper-dim); --line: var(--paper-line); background: var(--bg); color: var(--fg); }
-.t-ink   { --bg: var(--ink);   --bg2: var(--ink-2);   --fg: var(--ink-fg);   --dim: var(--ink-dim);   --line: var(--ink-line);   background: var(--bg); color: var(--fg); }
-.t-camel { --bg: var(--camel); --bg2: var(--camel); --fg: var(--camel-fg); --dim: var(--camel-dim); --line: var(--camel-line); background: var(--bg); color: var(--fg); }
-/* one accent per section */
-.a-red   { --acc: var(--p-red);   --acc2: var(--p-amber); }
-.a-blue  { --acc: var(--p-blue);  --acc2: var(--p-amber); }
-.a-green { --acc: var(--p-green); --acc2: var(--p-red); }
-.a-rose  { --acc: var(--p-rose);  --acc2: var(--p-amber); }
-.a-amber { --acc: var(--p-amber); --acc2: var(--p-blue); }
-.a-mint  { --acc: var(--i-mint);  --acc2: var(--i-red); }
-.a-camel { --acc: var(--c-green); --acc2: var(--c-red); }
-
-.col {
-  max-width: calc(var(--col) + 32px); margin-inline: auto;
-  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+.wrap {
+  max-width: 46rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+  display: flex; flex-direction: column; gap: 3.5rem;
 }
-.band > .col { padding-block: 5.5rem; display: flex; flex-direction: column; gap: 6rem; }
-section { display: flex; flex-direction: column; gap: 1.15rem; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.25; margin: 0; }
+h2 { font-size: 1.65rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+.eyebrow { font-family: var(--font-display); font-size: .85rem; font-weight: 500; color: var(--accent); letter-spacing: .04em; }
 
-h1, h2, h3 { margin: 0; font-family: var(--f-display); font-variation-settings: "SOFT" 100, "WONK" 1; text-wrap: balance; }
-h1 { font-size: clamp(2.7rem, 7vw, 4.6rem); font-weight: 350; line-height: 1.02; letter-spacing: -.01em; }
-h1 .acc { color: var(--acc); display: block; }
-h2 { font-size: clamp(2.05rem, 4.6vw, 3.1rem); font-weight: 350; line-height: 1.08; }
-h3 { font-size: 1.35rem; font-weight: 500; line-height: 1.3; }
-p { margin: 0; max-width: 62ch; }
-strong { font-weight: 600; }
-a { color: var(--acc, currentColor); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-:focus-visible { outline: 2px solid var(--acc, var(--fg)); outline-offset: 3px; border-radius: 2px; }
-
-.eyebrow {
-  font-family: var(--f-mono); font-size: .86rem; font-weight: 600; letter-spacing: .02em;
-  color: var(--acc, var(--dim)); display: inline-flex; align-items: center; gap: .6rem;
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+  padding-bottom: 2.5rem;
+  background: linear-gradient(180deg, var(--accent-soft), var(--bg));
 }
-.eyebrow::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; flex: none; }
-.sh { display: flex; flex-direction: column; gap: .85rem; margin-bottom: .4rem; }
-.lead { font-size: 1.3rem; line-height: 1.6; color: var(--dim); max-width: 34ch; }
-.dim { color: var(--dim); }
-.mono { font-family: var(--f-mono); font-size: .88rem; letter-spacing: .02em; color: var(--dim); }
-
-/* settling type: words rise and settle from 900 to 350 once */
-.w { display: inline-block; transition: font-weight 1.5s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.settle.pre .w { font-weight: 900; transform: translateY(.18em); }
-
-/* hero */
-.hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) 3.5rem; border-bottom: 1px solid var(--line); }
-.hero-in {
-  max-width: calc(74rem + 32px); margin-inline: auto;
-  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center;
+.hero .inner {
+  max-width: 46rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 1rem;
 }
-.hero-text { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
-.hero-world { margin: 0; display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
-canvas.world { display: block; width: 100%; max-width: 100%; }
-.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
-.fact {
-  background: var(--bg); color: var(--fg); border: 0; margin: 0; text-align: start; font: inherit;
-  padding: .85rem .9rem .9rem; display: flex; flex-direction: column; gap: .2rem; min-width: 0;
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 800; }
+.hero h1 span { color: var(--accent); }
+.hero .lead { font-size: 1.25rem; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: .75rem; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.fact b { font-family: var(--font-display); font-size: 1.35rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.fact small { font-size: .95rem; color: var(--muted); line-height: 1.4; }
+
+ul.clean { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+ul.clean li { padding-inline-start: 1.4rem; position: relative; }
+ul.clean li::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--sun); }
+
+/* checklist */
+.check {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;
 }
-button.fact { cursor: pointer; }
-button.fact:hover .num, button.fact[aria-pressed="true"] .num { font-weight: 600; }
-.fact .num { font-family: var(--f-display); font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; font-size: 2rem; font-weight: 350; line-height: 1; font-variant-numeric: tabular-nums; transition: font-weight .5s ease; }
-.fact .unit { font-family: var(--f-mono); font-size: .82rem; letter-spacing: .02em; color: var(--dim); display: flex; gap: .45rem; align-items: center; }
-.fact small { font-size: .92rem; line-height: 1.4; color: var(--dim); }
-.key { width: .55rem; height: .55rem; border-radius: 50%; display: inline-block; flex: none; }
-.key.acc { background: var(--acc); }
-.key.acc2 { background: var(--acc2); }
-.key.none { background: none; border: 1px solid var(--dim); }
-.world-cap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.check-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.check-groups fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.check-groups legend { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: .35rem; color: var(--accent); }
+.check label { display: flex; gap: .55rem; align-items: flex-start; font-size: 1rem; line-height: 1.45; cursor: pointer; }
+.check input { width: 1.1rem; height: 1.1rem; margin-top: .2rem; accent-color: var(--accent); flex: none; }
+.check input:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.meter { height: 10px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s ease; }
+.result { border-radius: 10px; padding: .9rem 1rem; font-size: 1rem; line-height: 1.55; }
+.result.low { background: var(--sun-soft); }
+.result.mid { background: var(--accent-soft); }
+.result.high { background: var(--good-soft); }
+.result strong { font-family: var(--font-display); }
+.reset { align-self: flex-start; font: inherit; font-size: .95rem; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: .3rem .8rem; cursor: pointer; }
+.reset:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 
-/* lists */
-ul.dots { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .7rem; }
-ul.dots li { padding-inline-start: 1.35rem; position: relative; max-width: 62ch; }
-ul.dots li::before { content: ""; position: absolute; inset-inline-start: .1rem; top: .72em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--acc, var(--fg)); }
+/* stages */
+.stages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.stages li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding-bottom: 1.4rem; position: relative; }
+.stages li::after { content: ""; position: absolute; inset-inline-start: 1.2rem; top: 2.5rem; bottom: .2rem; width: 2px; background: var(--line); }
+.stages li:last-child::after { display: none; }
+.stages .n { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--font-display); font-weight: 700; display: grid; place-items: center; }
+.stages div { min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
+.stages p { color: var(--muted); font-size: 1.05rem; }
 
-/* readiness */
-.check { border-top: 1px solid var(--fg); padding-top: 1.6rem; display: flex; flex-direction: column; gap: 1.6rem; }
-.check-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
-.check-groups fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
-.check-groups legend { font-family: var(--f-mono); font-size: .86rem; letter-spacing: .02em; color: var(--acc); padding: 0; margin-bottom: .55rem; }
-.check label { display: flex; gap: .65rem; align-items: flex-start; font-size: 1.02rem; line-height: 1.45; cursor: pointer; }
-.check input { appearance: none; -webkit-appearance: none; flex: none; width: 1.05rem; height: 1.05rem; margin: .17rem 0 0; border: 1.5px solid var(--fg); border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
-.check input::after { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--acc); transform: scale(0); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-.check input:checked { border-color: var(--acc); }
-.check input:checked::after { transform: scale(1); }
-.tally { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
-.pips { display: flex; gap: 1.1rem; }
-.pips span { display: flex; gap: .4rem; }
-.pips i { width: .8rem; height: .8rem; border-radius: 50%; border: 1.5px solid var(--line); transition: background .5s ease, border-color .5s ease; }
-.pips i.on { background: var(--acc); border-color: var(--acc); }
-.tally .count { font-family: var(--f-display); font-size: 1.6rem; font-weight: 350; font-variant-numeric: tabular-nums; line-height: 1; }
-.result { padding: 1rem 1.15rem; background: var(--bg2); border-radius: 4px; font-size: 1.02rem; line-height: 1.6; display: flex; gap: .75rem; align-items: baseline; }
-.result::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; flex: none; background: var(--lvl, var(--acc)); transform: translateY(-.1em); }
-.result.low { --lvl: var(--p-amber); }
-.result.mid { --lvl: var(--p-blue); }
-.result.high { --lvl: var(--p-green); }
-.result strong { font-family: var(--f-display); font-weight: 500; }
-.reset { align-self: flex-start; font: inherit; font-family: var(--f-mono); font-size: .86rem; letter-spacing: .02em; background: none; border: 0; color: var(--dim); padding: .2rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+/* do / avoid */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.duo > div { border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.duo .do { background: var(--good-soft); }
+.duo .avoid { background: var(--warn-soft); }
+.duo h3 { font-size: 1.1rem; }
+.duo .do h3 { color: var(--good); }
+.duo .avoid h3 { color: var(--warn); }
+.duo ul { margin: 0; padding-inline-start: 1.1rem; display: flex; flex-direction: column; gap: .45rem; font-size: 1.02rem; }
 
-/* sequences: numbers only where order is real */
-.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.steps li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 1rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
-.steps li:last-child { border-bottom: 1px solid var(--line); }
-.steps .num { font-family: var(--f-display); font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; font-size: 2.6rem; font-weight: 300; line-height: .9; color: var(--acc); font-variant-numeric: tabular-nums; }
-.steps div { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
-.steps p { color: var(--dim); font-size: 1.05rem; }
+/* myths */
+.myths { display: flex; flex-direction: column; gap: .75rem; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; }
+summary { cursor: pointer; font-weight: 700; font-family: var(--font-display); font-size: 1.05rem; list-style: none; display: flex; gap: .6rem; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "מיתוס"; font-size: .75rem; font-weight: 500; letter-spacing: .03em; color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: .05rem .45rem; flex: none; }
+summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 4px; }
+details p { margin-top: .6rem; color: var(--muted); font-size: 1.02rem; }
 
-/* helps / hinders */
-.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
-.duo > div { display: flex; flex-direction: column; gap: .9rem; min-width: 0; padding-top: 1rem; border-top: 1px solid var(--fg); }
-.duo h3 { display: flex; align-items: center; gap: .6rem; }
-.duo h3::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--k); flex: none; }
-.duo .do { --k: var(--p-green); }
-.duo .avoid { --k: var(--p-red); }
-.t-ink .duo .do { --k: var(--i-mint); }
-.t-ink .duo .avoid { --k: var(--i-red); }
-.duo ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .75rem; font-size: 1.02rem; line-height: 1.6; }
-.duo li { padding-inline-start: 1.2rem; position: relative; }
-.duo li::before { content: ""; position: absolute; inset-inline-start: .05rem; top: .68em; width: .36rem; height: .36rem; border-radius: 50%; background: var(--k); }
+/* encopresis chapter */
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 4px; }
+.loop { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.loop li { background: var(--warn-soft); border-radius: 10px; padding: .5rem .8rem; font-size: 1rem; line-height: 1.4; display: flex; gap: .45rem; align-items: baseline; min-width: 0; }
+.loop li b { font-family: var(--font-display); color: var(--warn); font-variant-numeric: tabular-nums; }
+.loop .arrow { background: none; padding: 0 .1rem; color: var(--muted); font-size: 1.2rem; }
+.domains { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.domains > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.domains h3 { color: var(--accent); font-size: 1.05rem; }
+.domains p { font-size: 1rem; color: var(--muted); line-height: 1.55; }
+.tips { display: flex; flex-direction: column; gap: .75rem; }
+.tips > div { border-inline-start: 4px solid var(--accent); padding: .2rem 1rem; display: flex; flex-direction: column; gap: .25rem; }
+.tips p { font-size: 1.02rem; color: var(--muted); }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; }
+.case p { font-size: 1.02rem; }
+.source { font-size: .92rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .9rem; }
+.article-head { background: var(--accent-soft); border-inline-start: 5px solid var(--accent); border-radius: 12px; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .2rem; }
+.article-head .label { font-family: var(--font-display); font-size: .85rem; font-weight: 500; color: var(--accent); }
+.article-head .title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.article-head .by { font-size: 1rem; color: var(--muted); line-height: 1.5; }
 
-.aside { background: var(--bg2); border-radius: 4px; padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .75rem; }
-
-/* data figures */
-figure.data { margin: 0; display: flex; flex-direction: column; gap: .8rem; padding-block: .6rem; }
-.data-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
-.data-row > figure { margin: 0; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
-.cap { display: flex; flex-direction: column; gap: .15rem; }
-.cap .big { font-family: var(--f-display); font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; font-size: 2.2rem; font-weight: 350; line-height: 1; color: var(--acc); font-variant-numeric: tabular-nums; }
-.cap .txt { font-size: 1rem; line-height: 1.45; }
-
-/* chapter (ink) */
-.chapter > .col { gap: 1.4rem; }
-.article-head { border-block: 1px solid var(--line); padding-block: 1.3rem; display: flex; flex-direction: column; gap: .45rem; margin-block: .4rem; }
-.article-head .title { font-family: var(--f-display); font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 400; line-height: 1.3; text-wrap: balance; }
-.article-head .by { font-size: 1rem; color: var(--dim); line-height: 1.55; }
-details.more > summary {
-  list-style: none; cursor: pointer; width: fit-content; margin-top: .6rem;
-  display: inline-flex; align-items: center; gap: .7rem;
-  font-family: var(--f-mono); font-size: .9rem; letter-spacing: .02em;
-  background: var(--fg); color: var(--bg); border-radius: 4px; padding: .75rem 1.2rem;
-}
-details.more > summary::-webkit-details-marker { display: none; }
-details.more > summary::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--acc); }
+/* collapsible article chapter */
+details.more { background: none; border: 0; padding: 0; }
+details.more > summary { align-self: flex-start; display: inline-flex; gap: .5rem; align-items: center; background: var(--accent); color: var(--bg); border-radius: 10px; padding: .6rem 1.1rem; font-size: 1rem; width: fit-content; }
+details.more > summary::before { content: "▾"; background: none; color: inherit; padding: 0; font-size: 1rem; letter-spacing: 0; transition: transform .2s ease; }
+details.more[open] > summary::before { transform: rotate(180deg); }
 details.more .close-txt, details.more[open] .open-txt { display: none; }
 details.more[open] .close-txt { display: inline; }
-.more-body { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 3rem; }
-.more-body > h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 350; margin-top: 2.6rem; }
+.more-body { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
+@media (prefers-reduced-motion: reduce) { details.more > summary::before { transition: none; } }
 
-.cycle { margin: .4rem 0 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
-.cycle-world { position: relative; min-width: 0; }
-.tag { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .02em; color: var(--dim); }
-.cycle-world .tag { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
-.cycle-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; }
-.cycle-steps button {
-  width: 100%; text-align: start; font: inherit; font-size: 1.02rem; line-height: 1.45; color: var(--fg);
-  background: none; border: 0; border-top: 1px solid var(--line); padding: .8rem 0; cursor: pointer;
-  display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .6rem; align-items: baseline;
-  opacity: .45; transition: opacity .6s ease;
-}
-.cycle-steps li:last-child button { border-bottom: 1px solid var(--line); }
-.cycle-steps button[aria-current="step"] { opacity: 1; }
-.cycle-steps .num { font-family: var(--f-display); font-size: 1.5rem; font-weight: 300; line-height: 1; color: var(--acc); font-variant-numeric: tabular-nums; }
-
-.domains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
-.domains > div { border-top: 1px solid var(--fg); padding-top: .9rem; display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
-.domains h3 { font-size: 1.2rem; color: var(--acc); }
-.domains p { font-size: 1rem; color: var(--dim); line-height: 1.6; }
-.tips { display: flex; flex-direction: column; }
-.tips > div { border-top: 1px solid var(--line); padding-block: 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
-.tips > div:last-child { border-bottom: 1px solid var(--line); }
-.tips h3 { font-size: 1.2rem; }
-.tips p { font-size: 1.02rem; color: var(--dim); }
-
-.case { border-radius: 4px; padding: clamp(1.5rem, 4vw, 2.6rem); display: flex; flex-direction: column; gap: .9rem; margin-top: 2.2rem; }
-.case h3 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 350; }
-.case p { font-size: 1.04rem; line-height: 1.75; }
-.case .mono { color: var(--dim); }
-.source { font-family: var(--f-mono); font-size: .86rem; letter-spacing: .02em; line-height: 1.8; color: var(--dim); border-top: 1px solid var(--line); padding-top: 1.1rem; margin-top: 1.4rem; max-width: none; }
-.source em { font-style: normal; }
-
-/* myths: the "no" drops into the sentence */
-.myths { display: flex; flex-direction: column; border-top: 1px solid var(--fg); }
-.myths details { border-bottom: 1px solid var(--line); padding-block: 1.05rem; }
-.myths summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .8rem; align-items: baseline; font-family: var(--f-display); font-size: 1.22rem; font-weight: 400; line-height: 1.4; }
-.myths summary::-webkit-details-marker { display: none; }
-.myths summary .tag { color: var(--acc); }
-.myths details p { margin: .7rem 0 0; padding-inline-start: 5rem; color: var(--dim); font-size: 1.04rem; }
-.no { font-family: var(--f-display); font-weight: 350; color: var(--acc); font-size: 1.5em; line-height: 1; margin-inline-end: .35rem; display: inline-block; }
-.myths details[open] .no { animation: drop .9s cubic-bezier(.2,.7,.2,1) both, settleW 1.4s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes drop { from { transform: translateY(-.7em); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes settleW { from { font-weight: 900; } to { font-weight: 350; } }
-
-/* forms */
-.form { display: flex; flex-direction: column; gap: 1.1rem; border-top: 1px solid var(--fg); padding-top: 1.4rem; }
-.field { display: flex; flex-direction: column; gap: .35rem; }
-.field span { font-family: var(--f-mono); font-size: .86rem; letter-spacing: .02em; }
-.field small { font-family: var(--f-body); font-size: .85rem; letter-spacing: 0; color: var(--dim); }
-.form input, .form textarea { font: inherit; font-size: 1.02rem; color: var(--fg); background: var(--bg2); border: 1px solid transparent; border-radius: 4px; padding: .7rem .85rem; width: 100%; }
-.form input:focus, .form textarea:focus { border-color: var(--acc); outline: none; }
-.form textarea { resize: vertical; min-height: 7.5rem; }
-.send { align-self: flex-start; font: inherit; font-family: var(--f-mono); font-size: .9rem; letter-spacing: .02em; background: var(--fg); color: var(--bg); border: 0; border-radius: 4px; padding: .8rem 1.5rem; cursor: pointer; display: inline-flex; gap: .65rem; align-items: center; }
-.send::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--acc); }
-.send[disabled] { opacity: .55; cursor: wait; }
+/* feedback form */
+.feedback { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.feedback .field { display: flex; flex-direction: column; gap: .35rem; font-size: 1rem; }
+.feedback .field span { font-family: var(--font-display); font-weight: 500; }
+.feedback .field small { color: var(--muted); font-weight: 400; }
+.feedback input, .feedback textarea { font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .8rem; width: 100%; }
+.feedback textarea { resize: vertical; min-height: 7rem; }
+.feedback input:focus-visible, .feedback textarea:focus-visible, .send:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.send { align-self: flex-start; font: inherit; font-family: var(--font-display); font-weight: 700; font-size: 1rem; background: var(--accent); color: var(--bg); border: 0; border-radius: 10px; padding: .6rem 1.5rem; cursor: pointer; }
+.send[disabled] { opacity: .6; cursor: wait; }
 .form-status:empty { display: none; }
-.form-status { border-radius: 4px; padding: .85rem 1rem; font-size: 1rem; background: var(--bg2); display: flex; gap: .7rem; align-items: baseline; }
-.form-status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; flex: none; }
-.form-status.ok::before { background: var(--p-green); }
-.form-status.err::before { background: var(--p-red); }
+.form-status { border-radius: 10px; padding: .8rem 1rem; font-size: 1rem; }
+.form-status.ok { background: var(--good-soft); }
+.form-status.err { background: var(--warn-soft); }
 .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-/* comments */
-.comment-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.comment { border-top: 1px solid var(--line); padding-block: 1.1rem; display: flex; flex-direction: column; gap: .4rem; }
-.comment-head { display: flex; gap: .8rem; align-items: baseline; flex-wrap: wrap; }
-.comment-head b { font-family: var(--f-display); font-weight: 500; font-size: 1.1rem; }
-.comment-head time { font-family: var(--f-mono); font-size: .82rem; letter-spacing: .02em; color: var(--dim); }
+/* public comments */
+.comment-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+.comment { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+.comment-head { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.comment-head b { font-family: var(--font-display); }
+.comment-head time { font-size: .9rem; color: var(--muted); }
 .comment p { white-space: pre-line; overflow-wrap: anywhere; font-size: 1.02rem; }
-.comment-reply { margin-top: .4rem; padding-inline-start: 1rem; border-inline-start: 1px solid var(--acc); display: flex; flex-direction: column; gap: .2rem; }
-.comment-reply b { font-family: var(--f-mono); font-weight: 400; font-size: .82rem; letter-spacing: .02em; color: var(--acc); }
-.comments-empty { color: var(--dim); }
+.comment-reply { background: var(--accent-soft); border-radius: 10px; padding: .6rem .9rem; margin-top: .3rem; }
+.comment-reply b { font-family: var(--font-display); font-size: .9rem; color: var(--accent); }
+.comments-empty { color: var(--muted); }
 
-.note { font-size: .95rem; color: var(--dim); border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.callout { background: var(--sun-soft); border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; }
+.note { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.25rem; }
 
-@media (max-width: 860px) {
-  .hero-in { grid-template-columns: minmax(0, 1fr); }
-  .cycle { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 640px) {
+  .facts { grid-template-columns: 1fr; }
+  .check-groups { grid-template-columns: 1fr; }
+  .duo { grid-template-columns: 1fr; }
+  .domains { grid-template-columns: 1fr; }
   body { font-size: 1.06rem; }
-  .band > .col { padding-block: 4rem; gap: 4.5rem; }
-  .chapter > .col { gap: 1.4rem; }
-  .legend { grid-template-columns: minmax(0, 1fr); }
-  .check-groups, .duo, .domains { grid-template-columns: minmax(0, 1fr); }
-  .data-row { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
-  .myths summary { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
-  .myths details p { padding-inline-start: 0; }
-  .steps li { grid-template-columns: 2.6rem minmax(0, 1fr); }
-  .steps .num { font-size: 2.1rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .w, .fact .num, .pips i, .check input::after, .cycle-steps button { transition: none !important; }
-  .settle.pre .w { font-weight: inherit; transform: none; }
-  .myths details[open] .no { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
 </style>
 </head>
 <body>
 
-<header class="hero t-paper a-blue">
-  <div class="hero-in">
-    <div class="hero-text">
-      <span class="eyebrow">מידע פסיכו־חינוכי להורים</span>
-      <h1 class="settle">גמילה מחיתולים <span class="acc">בקצב של הילד</span></h1>
-      <p class="lead">גמילה היא שלב התפתחותי, לא מבחן להורות. כשמבינים מה קורה לילד בגוף ובנפש, קל יותר ללוות אותו בסבלנות ובביטחון.</p>
+<div dir="rtl" lang="he">
+<header class="hero">
+  <div class="inner">
+    <span class="eyebrow">מידע פסיכו־חינוכי להורים</span>
+    <h1>גמילה מחיתולים <span>בקצב של הילד</span></h1>
+    <p class="lead">גמילה היא שלב התפתחותי, לא מבחן להורות. כשמבינים מה קורה לילד בגוף ובנפש, קל יותר ללוות אותו בסבלנות ובביטחון.</p>
+    <div class="facts">
+      <div class="fact"><b>18–36 חודשים</b><small>הטווח הנפוץ שבו מופיעים סימני מוכנות</small></div>
+      <div class="fact"><b>3–6 חודשים</b><small>משך תהליך גמילה יומית טיפוסי, כולל "תאונות"</small></div>
+      <div class="fact"><b>עד גיל 5–6</b><small>יובש בלילה יכול להגיע הרבה אחרי יובש ביום</small></div>
     </div>
-    <figure class="hero-world">
-      <canvas class="world" id="w-hero" role="img" aria-label="לוח של שש השנים הראשונות, נקודה לכל יום. החודשים 18 עד 36 מסומנים כטווח הנפוץ לסימני מוכנות, והשנה השישית כגיל שעד אליו יובש בלילה עוד יכול להגיע."></canvas>
-      <div class="world-cap"><span class="mono">שש השנים הראשונות · נקודה לכל יום</span></div>
-      <div class="legend">
-        <button type="button" class="fact" data-band="ready" aria-pressed="false">
-          <span class="unit"><i class="key acc"></i>חודשים</span>
-          <span class="num">18–36</span>
-          <small>הטווח הנפוץ שבו מופיעים סימני מוכנות</small>
-        </button>
-        <div class="fact">
-          <span class="unit"><i class="key none"></i>חודשים</span>
-          <span class="num">3–6</span>
-          <small>משך תהליך גמילה יומית טיפוסי, כולל "תאונות"</small>
-        </div>
-        <button type="button" class="fact" data-band="night" aria-pressed="false">
-          <span class="unit"><i class="key acc2"></i>עד גיל</span>
-          <span class="num">5–6</span>
-          <small>יובש בלילה יכול להגיע הרבה אחרי יובש ביום</small>
-        </button>
-      </div>
-    </figure>
   </div>
 </header>
 
-<main>
-<div class="band t-paper">
-<div class="col">
+<main class="wrap">
 
-<section class="a-rose">
-  <div class="sh">
-    <span class="eyebrow">למה זה לא רק עניין טכני</span>
-    <h2 class="settle">מה קורה לילד בזמן הגמילה</h2>
-  </div>
+<section>
+  <span class="eyebrow">למה זה לא רק עניין טכני</span>
+  <h2>מה קורה לילד בזמן הגמילה</h2>
   <p>כדי להיגמל, ילד צריך שלוש יכולות שמתפתחות בזמנים שונים: <strong>גופנית</strong> – שליטה בשרירי הסוגר והחזקת שתן לפרקי זמן ארוכים; <strong>קוגניטיבית</strong> – לזהות את התחושה, להבין מה היא אומרת ולתכנן ללכת לשירותים; <strong>רגשית</strong> – רצון לשתף פעולה ולהרגיש שהגוף "שלו".</p>
   <p>בגיל שנתיים עד שלוש ילדים עסוקים מאוד בעצמאות ובשליטה ("אני לבד!", "לא!"). הגמילה נוגעת בדיוק בנקודה הזו: זה אחד התחומים הראשונים שבהם הילד באמת מחליט. לכן לחץ מבחוץ נוטה לייצר מאבק כוחות, ואילו תחושת בחירה ושליטה מקדמת שיתוף פעולה.</p>
 </section>
 
-<section class="a-green">
-  <div class="sh">
-    <span class="eyebrow">בדיקה עצמית</span>
-    <h2 class="settle">האם הילד מוכן?</h2>
-  </div>
+<section>
+  <span class="eyebrow">בדיקה עצמית</span>
+  <h2>האם הילד מוכן?</h2>
   <p>סמנו את מה שאתם רואים אצל הילד בשבועות האחרונים. אין ציון "נכון" – זו דרך להתבונן.</p>
   <form class="check" id="readiness" onsubmit="event.preventDefault()">
     <div class="check-groups">
@@ -397,37 +260,27 @@ details.more[open] .close-txt { display: inline; }
         <label><input type="checkbox" id="r12"> תקופה יחסית רגועה בבית, בלי שינויים גדולים</label>
       </fieldset>
     </div>
-    <div class="tally">
-      <div class="pips" id="pips" aria-hidden="true">
-        <span><i></i><i></i><i></i><i></i></span>
-        <span><i></i><i></i><i></i><i></i></span>
-        <span><i></i><i></i><i></i><i></i></span>
-      </div>
-    </div>
+    <div class="meter" aria-hidden="true"><i id="bar"></i></div>
     <div class="result low" id="result" role="status" aria-live="polite"></div>
     <button type="button" class="reset" id="reset">נקה סימונים</button>
   </form>
 </section>
 
-<section class="a-amber">
-  <div class="sh">
-    <span class="eyebrow">איך זה נראה בפועל</span>
-    <h2 class="settle">שלבי התהליך</h2>
-  </div>
-  <ol class="steps">
-    <li><span class="num">1</span><div><h3>היכרות</h3><p>מספרים, קוראים ספר על גמילה, מכניסים סיר לבית בלי דרישה. הילד יכול לשבת עליו בבגדים, להושיב בובה, לראות מבוגרים בשירותים.</p></div></li>
-    <li><span class="num">2</span><div><h3>ישיבות קבועות</h3><p>מציעים לשבת על הסיר בזמנים טבעיים: אחרי השינה, אחרי ארוחה, לפני האמבטיה. כמה דקות בלבד. אם לא קרה כלום, זה בסדר.</p></div></li>
-    <li><span class="num">3</span><div><h3>מורידים חיתול ביום</h3><p>בוחרים תקופה רגועה של כמה ימים בבית. תחתונים או בלי כלום, כדי שהילד ירגיש את הרטיבות. מזכירים בעדינות ולא שואלים כל רבע שעה.</p></div></li>
-    <li><span class="num">4</span><div><h3>התבססות</h3><p>יוצאים מהבית עם בגדים להחלפה. "תאונות" צפויות לאורך שבועות ואף חודשים. מתאמים עם הגן כדי שתהיה שפה אחידה.</p></div></li>
-    <li><span class="num">5</span><div><h3>לילה</h3><p>יובש בלילה תלוי בעיקר בהבשלה של הגוף (הורמון שמפחית ייצור שתן בשינה ויכולת להתעורר מתחושת שלפוחית מלאה). לרוב אין טעם "לאמן" אותו. מורידים חיתול לילה כשהוא יבש בבוקר כמה שבועות ברצף.</p></div></li>
+<section>
+  <span class="eyebrow">איך זה נראה בפועל</span>
+  <h2>שלבי התהליך</h2>
+  <ol class="stages">
+    <li><span class="n">1</span><div><h3>היכרות</h3><p>מספרים, קוראים ספר על גמילה, מכניסים סיר לבית בלי דרישה. הילד יכול לשבת עליו בבגדים, להושיב בובה, לראות מבוגרים בשירותים.</p></div></li>
+    <li><span class="n">2</span><div><h3>ישיבות קבועות</h3><p>מציעים לשבת על הסיר בזמנים טבעיים: אחרי השינה, אחרי ארוחה, לפני האמבטיה. כמה דקות בלבד. אם לא קרה כלום, זה בסדר.</p></div></li>
+    <li><span class="n">3</span><div><h3>מורידים חיתול ביום</h3><p>בוחרים תקופה רגועה של כמה ימים בבית. תחתונים או בלי כלום, כדי שהילד ירגיש את הרטיבות. מזכירים בעדינות ולא שואלים כל רבע שעה.</p></div></li>
+    <li><span class="n">4</span><div><h3>התבססות</h3><p>יוצאים מהבית עם בגדים להחלפה. "תאונות" צפויות לאורך שבועות ואף חודשים. מתאמים עם הגן כדי שתהיה שפה אחידה.</p></div></li>
+    <li><span class="n">5</span><div><h3>לילה</h3><p>יובש בלילה תלוי בעיקר בהבשלה של הגוף (הורמון שמפחית ייצור שתן בשינה ויכולת להתעורר מתחושת שלפוחית מלאה). לרוב אין טעם "לאמן" אותו. מורידים חיתול לילה כשהוא יבש בבוקר כמה שבועות ברצף.</p></div></li>
   </ol>
 </section>
 
-<section class="a-green">
-  <div class="sh">
-    <span class="eyebrow">תפקיד ההורה</span>
-    <h2 class="settle">מה עוזר ומה מקשה</h2>
-  </div>
+<section>
+  <span class="eyebrow">תפקיד ההורה</span>
+  <h2>מה עוזר ומה מקשה</h2>
   <div class="duo">
     <div class="do">
       <h3>מה עוזר</h3>
@@ -454,11 +307,9 @@ details.more[open] .close-txt { display: inline; }
   </div>
 </section>
 
-<section class="a-rose">
-  <div class="sh">
-    <span class="eyebrow">עידוד ופרסים</span>
-    <h2 class="settle">חיזוקים: איך משתמשים בהם נכון</h2>
-  </div>
+<section>
+  <span class="eyebrow">עידוד ופרסים</span>
+  <h2>חיזוקים: איך משתמשים בהם נכון</h2>
   <p>חיזוק חיובי הוא חלק מרוב השיטות שנבדקו במחקר, והוא עובד טוב יותר מתיקון או מלחץ. השאלה היא לא אם לחזק, אלא איך: קטן, מיד, ועם הפסקה הדרגתית.</p>
   <div class="duo">
     <div class="do">
@@ -482,8 +333,8 @@ details.more[open] .close-txt { display: inline; }
   </div>
   <h3>מתי מפסיקים</h3>
   <p>כשהשירותים הופכים להרגל, מרווחים את החיזוקים בהדרגה: קודם מדבקה על כל הצלחה, אחר כך רק על מה שעדיין קשה (למשל קקי או שירותים מחוץ לבית), ובסוף מילה טובה מדי פעם. בשלב הזה הנוחות והעצמאות כבר מחזקות את הילד בעצמן.</p>
-  <div class="aside">
-    <ul class="dots">
+  <div class="callout">
+    <ul class="clean">
       <li>יש ילדים שלוח מדבקות לא מעניין אותם בכלל, וזה בסדר. לא כל ילד צריך חיזוק מוחשי.</li>
       <li>החשש שפרסים "הורסים מוטיבציה פנימית" פחות רלוונטי כאן: זו מיומנות שמחזקת את עצמה, והחיזוק רק עוזר לה להתחיל.</li>
       <li>כשיש אח גדול, תנו גם לו תפקיד, למשל להיות ה"מעודד", כדי למנוע קנאה.</li>
@@ -491,11 +342,9 @@ details.more[open] .close-txt { display: inline; }
   </div>
 </section>
 
-<section class="a-blue">
-  <div class="sh">
-    <span class="eyebrow">מצבים שכיחים</span>
-    <h2 class="settle">כשזה לא הולך חלק</h2>
-  </div>
+<section>
+  <span class="eyebrow">מצבים שכיחים</span>
+  <h2>כשזה לא הולך חלק</h2>
   <h3>נסיגה אחרי תקופה של הצלחה</h3>
   <p>שכיחה מאוד סביב לידת אח, מעבר, מחלה או מתח בבית. הילד לא "עושה דווקא": כשהעומס הרגשי עולה, מיומנויות חדשות נחלשות. מחזירים שגרה, מוסיפים קרבה ותשומת לב, ולא מבטאים אכזבה. ברוב המקרים זה חולף תוך כמה שבועות.</p>
   <h3>פחד מהשירותים או מקקי</h3>
@@ -504,15 +353,7 @@ details.more[open] .close-txt { display: inline; }
   <p>ילד שחווה יציאה כואבת עלול להתאפק, מה שמגביר את העצירות ויוצר מעגל. כאן לא מתאמנים בכוח: מטפלים קודם בעצירות (תזונה, שתייה, ובמידת הצורך ייעוץ רפואי) ומורידים לחץ. לפעמים נכון לחזור זמנית לחיתול לצורך יציאות. כשההתאפקות נמשכת חודשים, היא עלולה להתפתח לבריחות צואה. על כך בפרק <a href="#encopresis">כשהקקי נתקע</a>.</p>
   <h3>פיפי כבר בשירותים, קקי עדיין לא</h3>
   <p>זה אחד המצבים השכיחים ביותר בגמילה, ויכול להימשך כמה חודשים. במחקר שעקב אחרי 482 ילדים לאורך הגמילה, 22% (יותר מחמישית) עברו תקופה של חודש לפחות שבה עשו פיפי בשירותים אבל סירבו לעשות שם קקי (<a href="https://pubmed.ncbi.nlm.nih.gov/8989338/" target="_blank" rel="noopener">Taubman, 1997</a>). יש לזה כמה סיבות. קקי מגיע בתדירות נמוכה ופחות צפויה, ולכן יש פחות הזדמנויות לתרגל. הוא דורש לשבת זמן רב יותר, להירגע ולדחוף. ויש ילדים שמרגישים שמשהו "שלהם" יוצא ונעלם באסלה, או שזוכרים יציאה כואבת. לא מדובר בעקשנות, ואין סיבה לראות בזה כישלון של הגמילה.</p>
-  <figure class="data">
-    <canvas class="world" id="w-taubman" role="img" aria-label="482 נקודות, אחת לכל ילד במחקר. 106 מהן מודגשות: 22 אחוז שעברו תקופה של סירוב לעשות קקי בשירותים."></canvas>
-    <figcaption class="cap">
-      <span class="big">106 / 482</span>
-      <span class="txt">ילדים במחקר עברו חודש או יותר של פיפי בשירותים וקקי רק בחיתול</span>
-      <span class="mono">נקודה לכל ילד · Taubman, Pediatrics 1997</span>
-    </figcaption>
-  </figure>
-  <ul class="dots">
+  <ul class="clean">
     <li><strong>מתזמנים:</strong> מציעים לשבת 15–30 דקות אחרי ארוחה, כשהמעי פעיל באופן טבעי, או בשעה שבה הילד בדרך כלל עושה קקי.</li>
     <li><strong>נוחות:</strong> שרפרף מתחת לרגליים (ברכיים מעל הירכיים), מושב מקטין, וספר או שיר כדי שהישיבה לא תרגיש כמו מבחן.</li>
     <li><strong>לא נלחמים:</strong> ילד שמבקש חיתול בשביל קקי, עדיף לתת לו. העיקר שהקקי ייצא. אחר כך מתקדמים בצעדים קטנים: מחליפים את החיתול בחדר השירותים, יושבים עם החיתול על הסיר או האסלה, ובהמשך פותחים את המדבקות או גוזרים חור באמצע החיתול.</li>
@@ -521,17 +362,11 @@ details.more[open] .close-txt { display: inline; }
   <p>מה שחשוב לעקוב אחריו הוא <strong>התאפקות</strong>: ילד שמחכה ימים עד שמקבל חיתול, מסתתר, מצטלב ברגליים או נעמד על קצות האצבעות כדי לא לעשות. התאפקות מובילה לעצירות, ולכן במצב כזה מחזירים בלי היסוס חיתול לקקי ומתייעצים עם רופא הילדים (ראו <a href="#encopresis">כשהקקי נתקע</a>).</p>
 </section>
 
-</div>
-</div>
-
-<section id="encopresis" class="band chapter t-ink a-mint">
-<div class="col">
-  <div class="sh">
-    <span class="eyebrow">פרק להעמקה: עצירות ובריחות צואה</span>
-    <h2 class="settle">כשהקקי נתקע: אנקופרסיס</h2>
-  </div>
+<section id="encopresis">
+  <span class="eyebrow">פרק להעמקה: עצירות ובריחות צואה</span>
+  <h2>כשהקקי נתקע: אנקופרסיס</h2>
   <div class="article-head">
-    <span class="mono">הפרק הזה מבוסס על המאמר</span>
+    <span class="label">הפרק הזה מבוסס על המאמר</span>
     <span class="title">אנקופרסיס: טיפול התנהגותי משולב בהתערבויות רפואיות, אסטרטגיות והתייחסותיות</span>
     <span class="by">ד"ר אסתר כהן · מתוך הספר "טיפול קוגניטיבי התנהגותי בילדים ומתבגרים: גישה אינטגרטיבית" (פרובוק, 2011)</span>
   </div>
@@ -543,32 +378,19 @@ details.more[open] .close-txt { display: inline; }
 
   <h3>מעגל ההתאפקות</h3>
   <p>בכ־95% מהמקרים יש מאחורי הבעיה עצירות. התהליך מתחיל לרוב מיציאה כואבת, פחד מהאסלה או תזונה דלה בסיבים, וממשיך כך:</p>
-  <figure class="cycle">
-    <div class="cycle-world">
-      <canvas class="world" id="w-cycle" role="img" aria-label="איור להמחשה של המעי הגס מנקודות. בכל שלב: גוש קטן יוצא, נעצר לפני היציאה, מצטבר ומתקשה, המעי נמתח סביבו, ונוזלים דולפים סביב הגוש."></canvas>
-      <span class="tag">איור להמחשה</span>
-    </div>
-    <ol class="cycle-steps" id="cycle-steps">
-      <li><button type="button" data-step="0"><span class="num">1</span><span>יציאה כואבת או מפחידה</span></button></li>
-      <li><button type="button" data-step="1"><span class="num">2</span><span>הילד מתאפק</span></button></li>
-      <li><button type="button" data-step="2"><span class="num">3</span><span>הצואה מצטברת ומתקשה במעי</span></button></li>
-      <li><button type="button" data-step="3"><span class="num">4</span><span>המעי נמתח "כמו גרב" ומאבד תחושה</span></button></li>
-      <li><button type="button" data-step="4"><span class="num">5</span><span>נוזלים דולפים סביב הגוש, והיציאה הבאה כואבת עוד יותר</span></button></li>
-    </ol>
-  </figure>
-  <div class="data-row">
-    <figure>
-      <canvas class="world" id="w-95" role="img" aria-label="100 נקודות, 95 מודגשות: בכ־95 אחוז מהמקרים יש עצירות."></canvas>
-      <figcaption class="cap"><span class="big">95%</span><span class="txt">מהמקרים מלווים בעצירות</span></figcaption>
-    </figure>
-    <figure>
-      <canvas class="world" id="w-25" role="img" aria-label="100 נקודות, 25 מודגשות: בערך רבע מהילדים עם אנקופרסיס גם מרטיבים."></canvas>
-      <figcaption class="cap"><span class="big">¼</span><span class="txt">מהילדים עם אנקופרסיס גם מרטיבים</span></figcaption>
-    </figure>
-  </div>
-  <p class="mono">הערכות שמובאות במאמר · נקודה לכל ילד מתוך 100</p>
-  <div class="aside">
-    <ul class="dots">
+  <ol class="loop">
+    <li><b>1</b> יציאה כואבת או מפחידה</li>
+    <li class="arrow" aria-hidden="true">←</li>
+    <li><b>2</b> הילד מתאפק</li>
+    <li class="arrow" aria-hidden="true">←</li>
+    <li><b>3</b> הצואה מצטברת ומתקשה במעי</li>
+    <li class="arrow" aria-hidden="true">←</li>
+    <li><b>4</b> המעי נמתח "כמו גרב" ומאבד תחושה</li>
+    <li class="arrow" aria-hidden="true">←</li>
+    <li><b>5</b> נוזלים דולפים סביב הגוש, והיציאה הבאה כואבת עוד יותר</li>
+  </ol>
+  <div class="callout">
+    <ul class="clean">
       <li><strong>"אבל יש לו יציאות כל הזמן":</strong> מריחות נוזליות או גללים קטנים וקשים הם דווקא סימן אופייני לעצירות. הילד לא מצליח לעצור את הדליפה, ולרוב גם לא מרגיש אותה.</li>
       <li>בערך רבע מהילדים עם אנקופרסיס גם מרטיבים, כי המעי המלא לוחץ על שלפוחית השתן.</li>
       <li>סימנים לבדוק: פחות משלוש יציאות בשבוע, כאבי בטן, ירידה בתיאבון, או יציאות ענקיות מדי פעם.</li>
@@ -586,12 +408,12 @@ details.more[open] .close-txt { display: inline; }
   </div>
 
   <h3>איך נראה הטיפול</h3>
-  <ol class="steps">
-    <li><span class="num">1</span><div><h3>הסבר</h3><p>מסבירים להורים ולילד, ברמה שלו, מה קורה במעי (אפשר עם ציור או עם גרב שנמתחת). המטרה: להפסיק להאשים, ולהבין שהבעיה פתירה. רק מידע כזה כבר מעלה את המוטיבציה לטיפול.</p></div></li>
-    <li><span class="num">2</span><div><h3>ניקוי המעי</h3><p>לפי הנחיית רופא, בדרך כלל עם תכשיר משלשל. אין טעם לדרוש שליטה מילד שהמעי שלו עוד לא מאפשר אותה. כדאי להתחיל לקראת סוף שבוע, ולהעדיף לא להשתמש בחוקן אלא אם הרופא קובע שחייבים.</p></div></li>
-    <li><span class="num">3</span><div><h3>שמירה</h3><p>ניקוי חד־פעמי לא מספיק. ממשיכים עם תפריט עשיר בסיבים ונוזלים, ולפי הצורך עם מרכך במינון קטן, כדי שהיציאות יישארו רכות ולא כואבות.</p></div></li>
-    <li><span class="num">4</span><div><h3>הרגל ישיבה</h3><p>בהתחלה 2–3 פעמים ביום, כ־5 דקות, ובהמשך לא פחות מפעם ביומיים. משלבים את הישיבה לפני משהו שהילד אוהב: בבוקר לפני הגן (בלי לחץ זמן), לפני מסכים, לפני יציאה לחבר.</p></div></li>
-    <li><span class="num">5</span><div><h3>שחרור הדרגתי</h3><p>הורים רבים ממהרים לצאת מתפקיד ה"מזכיר", וזה גורם לנסיגות. בונים עצמאות לאט, כמו בצחצוח שיניים, ועוברים בהדרגה לתזכורות בלי מילים, למשל סימן מוסכם.</p></div></li>
+  <ol class="stages">
+    <li><span class="n">1</span><div><h3>הסבר</h3><p>מסבירים להורים ולילד, ברמה שלו, מה קורה במעי (אפשר עם ציור או עם גרב שנמתחת). המטרה: להפסיק להאשים, ולהבין שהבעיה פתירה. רק מידע כזה כבר מעלה את המוטיבציה לטיפול.</p></div></li>
+    <li><span class="n">2</span><div><h3>ניקוי המעי</h3><p>לפי הנחיית רופא, בדרך כלל עם תכשיר משלשל. אין טעם לדרוש שליטה מילד שהמעי שלו עוד לא מאפשר אותה. כדאי להתחיל לקראת סוף שבוע, ולהעדיף לא להשתמש בחוקן אלא אם הרופא קובע שחייבים.</p></div></li>
+    <li><span class="n">3</span><div><h3>שמירה</h3><p>ניקוי חד־פעמי לא מספיק. ממשיכים עם תפריט עשיר בסיבים ונוזלים, ולפי הצורך עם מרכך במינון קטן, כדי שהיציאות יישארו רכות ולא כואבות.</p></div></li>
+    <li><span class="n">4</span><div><h3>הרגל ישיבה</h3><p>בהתחלה 2–3 פעמים ביום, כ־5 דקות, ובהמשך לא פחות מפעם ביומיים. משלבים את הישיבה לפני משהו שהילד אוהב: בבוקר לפני הגן (בלי לחץ זמן), לפני מסכים, לפני יציאה לחבר.</p></div></li>
+    <li><span class="n">5</span><div><h3>שחרור הדרגתי</h3><p>הורים רבים ממהרים לצאת מתפקיד ה"מזכיר", וזה גורם לנסיגות. בונים עצמאות לאט, כמו בצחצוח שיניים, ועוברים בהדרגה לתזכורות בלי מילים, למשל סימן מוסכם.</p></div></li>
   </ol>
 
   <div class="duo">
@@ -625,82 +447,72 @@ details.more[open] .close-txt { display: inline; }
     <div><h3>החיזוקים לא מזיזים לו</h3><p>כשהילד מקבל ממילא הרבה ממתקים ומסכים, לפרס אין משמעות. קודם מצמצמים, ואחר כך אפשר "להרוויח בחזרה" חלק מהם.</p></div>
   </div>
 
-  <article class="case t-camel a-camel">
+  <div class="case">
     <span class="eyebrow">מהקליניקה</span>
     <h3>אלון, כמעט בן 6</h3>
     <p>אחרי שנה של טיפול במשחק בלי שיפור, אלון הגיע לגן בחיתול, עם מריחות כמה פעמים ביום, והתפנה רק על כיסא במטבח. ההערכה העלתה חשד למעי מורחב. רופא גסטרו אישר ונתן טיפול לניקוי המעי, והטיפול הפסיכולוגי נעשה רק דרך ההורים, כי אלון סירב להגיע.</p>
     <p>האם הייתה מותשת וחששה לפגוע בו, ולכן האב לקח על עצמו את שגרת הבוקר. כשהתברר שאלון מכווץ במקום לדחוף, הם תרגלו בעזרת שפופרת משחת שיניים וקפיצות. החיזוק נבחר יחד: ללכת לגן בלי חיתול אחרי שלושה ימים מסודרים. ביום השלישי היה פספוס, וההורים הגיבו בצער קל ובעידוד במקום בכעס. כמה ימים אחר כך אלון עמד ביעד ועבר לתחתונים. כל הטיפול נמשך 6 פגישות, ובמעקב אחרי שנה לא היו נסיגות.</p>
-  </article>
+  </div>
 
   <p class="source">כאן מסתיים המידע מתוך המאמר. מקור מלא: ד"ר אסתר כהן, "אנקופרסיס: טיפול התנהגותי משולב בהתערבויות רפואיות, אסטרטגיות והתייחסותיות". בתוך: נ' מור, י' מאיירז וא' שכטמן־גלבוע (עורכים), <em>טיפול קוגניטיבי התנהגותי בילדים ומתבגרים: גישה אינטגרטיבית</em>. פרובוק, 2011.</p>
     </div>
   </details>
-</div>
 </section>
 
-<div class="band t-paper">
-<div class="col">
-
-<section class="a-red">
-  <div class="sh">
-    <span class="eyebrow">בודקים את מה שמספרים לנו</span>
-    <h2 class="settle">מיתוסים נפוצים</h2>
-  </div>
+<section>
+  <span class="eyebrow">בודקים את מה שמספרים לנו</span>
+  <h2>מיתוסים נפוצים</h2>
   <div class="myths">
-    <details><summary><span class="tag">מיתוס</span><span>ככל שמתחילים מוקדם יותר, מסיימים מוקדם יותר</span></summary><p><span class="no">לא.</span>מחקרים מראים שהתחלה מוקדמת מאוד מאריכה לרוב את התהליך כולו. ילדים שמתחילים כשהם מוכנים נגמלים מהר יותר ועם פחות התנגדות.</p></details>
-    <details><summary><span class="tag">מיתוס</span><span>ילד שעדיין לא נגמל בגיל שלוש מפגר בהתפתחות</span></summary><p><span class="no">לא.</span>הטווח הנורמלי רחב. בנים נגמלים בממוצע מעט מאוחר יותר מבנות, וזה תקין. מה שחשוב הוא ההתקדמות לאורך זמן, לא גיל מסוים.</p></details>
-    <details><summary><span class="tag">מיתוס</span><span>ילד שמרטיב בלילה פשוט עצלן</span></summary><p><span class="no">לא.</span>הרטבת לילה עד גיל 5 נחשבת חלק מההתפתחות הרגילה, והיא קשורה בעיקר להבשלה גופנית ולגנטיקה. ילד לא שולט בה בכוח רצון, ולכן אסור להעניש עליה.</p></details>
-    <details><summary><span class="tag">מיתוס</span><span>אם הילד מתנגד, צריך להיות עקביים ולהמשיך בכל מחיר</span></summary><p><span class="no">לא.</span>עקביות חשובה בשגרה ובתגובה, לא בהתעקשות. כשיש מאבק כוחות, הפסקה של כמה שבועות היא פעמים רבות הצעד היעיל ביותר.</p></details>
+    <details><summary>ככל שמתחילים מוקדם יותר, מסיימים מוקדם יותר</summary><p>מחקרים מראים שהתחלה מוקדמת מאוד מאריכה לרוב את התהליך כולו. ילדים שמתחילים כשהם מוכנים נגמלים מהר יותר ועם פחות התנגדות.</p></details>
+    <details><summary>ילד שעדיין לא נגמל בגיל שלוש מפגר בהתפתחות</summary><p>הטווח הנורמלי רחב. בנים נגמלים בממוצע מעט מאוחר יותר מבנות, וזה תקין. מה שחשוב הוא ההתקדמות לאורך זמן, לא גיל מסוים.</p></details>
+    <details><summary>ילד שמרטיב בלילה פשוט עצלן</summary><p>הרטבת לילה עד גיל 5 נחשבת חלק מההתפתחות הרגילה, והיא קשורה בעיקר להבשלה גופנית ולגנטיקה. ילד לא שולט בה בכוח רצון, ולכן אסור להעניש עליה.</p></details>
+    <details><summary>אם הילד מתנגד, צריך להיות עקביים ולהמשיך בכל מחיר</summary><p>עקביות חשובה בשגרה ובתגובה, לא בהתעקשות. כשיש מאבק כוחות, הפסקה של כמה שבועות היא פעמים רבות הצעד היעיל ביותר.</p></details>
   </div>
 </section>
 
-<section class="a-blue">
-  <div class="sh">
-    <span class="eyebrow">מתי לפנות לייעוץ</span>
-    <h2 class="settle">סימנים שכדאי להתייעץ</h2>
+<section>
+  <span class="eyebrow">מתי לפנות לייעוץ</span>
+  <h2>סימנים שכדאי להתייעץ</h2>
+  <div class="callout">
+    <p>כדאי לפנות לרופא הילדים, לאחות טיפת חלב או לפסיכולוג התפתחותי אם:</p>
+    <ul class="clean">
+      <li>אין כל התקדמות בגמילה היומית אחרי גיל 4</li>
+      <li>יש כאב בזמן מתן שתן או יציאה, דם, או עצירות מתמשכת</li>
+      <li>הילד כבר משתמש בשירותים לפיפי, אבל במשך חודשים ממשיך לעשות קקי רק בחיתול או בתחתונים, או מתאפק עד שנותנים לו חיתול</li>
+      <li>יש מריחות או בריחות צואה בתחתונים מגיל 3–4, במיוחד כשהיציאות נדירות (<a href="#encopresis">פרטים</a>)</li>
+      <li>ילד שהיה יבש חודשים ארוכים חוזר להרטיב בלי סיבה ברורה</li>
+      <li>הרטבת לילה נמשכת אחרי גיל 6, או שהיא פוגעת בילד חברתית ורגשית</li>
+      <li>הנושא הפך למקור למתח, בושה או מאבק קבוע בבית</li>
+      <li>יש סימנים נוספים של מצוקה: פחדים, הסתגרות, שינויים בשינה או באכילה</li>
+    </ul>
   </div>
-  <p>כדאי לפנות לרופא הילדים, לאחות טיפת חלב או לפסיכולוג התפתחותי אם:</p>
-  <ul class="dots">
-    <li>אין כל התקדמות בגמילה היומית אחרי גיל 4</li>
-    <li>יש כאב בזמן מתן שתן או יציאה, דם, או עצירות מתמשכת</li>
-    <li>הילד כבר משתמש בשירותים לפיפי, אבל במשך חודשים ממשיך לעשות קקי רק בחיתול או בתחתונים, או מתאפק עד שנותנים לו חיתול</li>
-    <li>יש מריחות או בריחות צואה בתחתונים מגיל 3–4, במיוחד כשהיציאות נדירות (<a href="#encopresis">פרטים</a>)</li>
-    <li>ילד שהיה יבש חודשים ארוכים חוזר להרטיב בלי סיבה ברורה</li>
-    <li>הרטבת לילה נמשכת אחרי גיל 6, או שהיא פוגעת בילד חברתית ורגשית</li>
-    <li>הנושא הפך למקור למתח, בושה או מאבק קבוע בבית</li>
-    <li>יש סימנים נוספים של מצוקה: פחדים, הסתגרות, שינויים בשינה או באכילה</li>
-  </ul>
 </section>
 
-<section id="feedback" class="a-amber">
-  <div class="sh">
-    <span class="eyebrow">נשמח לשמוע</span>
-    <h2 class="settle">שאלה, הערה או סיפור משלכם</h2>
-  </div>
-  <p class="dim">ההודעה מגיעה רק אלינו ולא מתפרסמת באתר.</p>
-  <form class="form feedback" name="feedback" method="POST" data-netlify="true" netlify-honeypot="website" action="/gmila-mehitulim.html">
+<section id="feedback">
+  <span class="eyebrow">נשמח לשמוע</span>
+  <h2>שאלה, הערה או סיפור משלכם</h2>
+  <p>ההודעה מגיעה רק אלינו ולא מתפרסמת באתר.</p>
+  <form class="feedback" name="feedback" method="POST" data-netlify="true" netlify-honeypot="website" action="/gmila-mehitulim.html">
     <input type="hidden" name="form-name" value="feedback">
     <p class="hp"><label>לא למילוי: <input name="website" tabindex="-1" autocomplete="off"></label></p>
-    <label class="field"><span>שם <small>(לא חובה)</small></span><input type="text" id="fb-name" name="name" autocomplete="name" maxlength="80"></label>
-    <label class="field"><span>מייל לחזרה <small>(לא חובה)</small></span><input type="email" id="fb-email" name="email" autocomplete="email" dir="ltr" maxlength="120"></label>
-    <label class="field"><span>ההודעה</span><textarea id="fb-message" name="message" rows="5" required maxlength="3000"></textarea></label>
+    <label class="field"><span>שם <small>(לא חובה)</small></span><input type="text" name="name" autocomplete="name" maxlength="80"></label>
+    <label class="field"><span>מייל לחזרה <small>(לא חובה)</small></span><input type="email" name="email" autocomplete="email" dir="ltr" maxlength="120"></label>
+    <label class="field"><span>ההודעה</span><textarea name="message" rows="5" required maxlength="3000"></textarea></label>
     <button type="submit" class="send">שליחה</button>
     <div class="form-status" role="status" aria-live="polite"></div>
   </form>
 </section>
 
-<section id="comments" class="a-amber" hidden>
-  <div class="sh">
-    <span class="eyebrow">שיח בין הורים</span>
-    <h2>תגובות</h2>
-  </div>
-  <p class="dim">התגובות כאן גלויות לכל מי שנכנס לאתר, ומתפרסמות אחרי אישור. אל תכתבו פרטים מזהים על הילד.</p>
+<section id="comments" hidden>
+  <span class="eyebrow">שיח בין הורים</span>
+  <h2>תגובות</h2>
+  <p>התגובות כאן גלויות לכל מי שנכנס לאתר, ומתפרסמות אחרי אישור. אל תכתבו פרטים מזהים על הילד.</p>
   <ol class="comment-list" id="comment-list" aria-live="polite"></ol>
   <p class="comments-empty" id="comments-empty" hidden>עדיין אין תגובות. אפשר להיות הראשונים.</p>
-  <form class="form" id="comment-form">
+  <form class="feedback" id="comment-form">
     <p class="hp"><label>לא למילוי: <input name="website" tabindex="-1" autocomplete="off"></label></p>
-    <label class="field"><span>שם לתצוגה <small>(לא חובה)</small></span><input type="text" id="cm-name" name="name" maxlength="60" autocomplete="nickname"></label>
-    <label class="field"><span>התגובה</span><textarea id="cm-text" name="text" rows="4" required maxlength="2000"></textarea></label>
+    <label class="field"><span>שם לתצוגה <small>(לא חובה)</small></span><input type="text" name="name" maxlength="60" autocomplete="nickname"></label>
+    <label class="field"><span>התגובה</span><textarea name="text" rows="4" required maxlength="2000"></textarea></label>
     <button type="submit" class="send">פרסום תגובה</button>
     <div class="form-status" role="status" aria-live="polite"></div>
   </form>
@@ -708,340 +520,14 @@ details.more[open] .close-txt { display: inline; }
 
 <p class="note">המידע בדף זה הוא כללי ונועד להעשרה ולהדרכת הורים. הוא אינו מחליף אבחון או ייעוץ מקצועי מותאם לילד ולמשפחה.</p>
 
-</div>
-</div>
 </main>
+</div>
 
 <script>
-/* ---------- points engine: one calm clock, move then rest ---------- */
-(function () {
-  var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MOVE = 2.2, SPREAD = 1.4, REST = 2.4;           /* a passage takes MOVE+SPREAD = 3.6 s, then rests */
-  var PER = 6, MV = 3.6, SLOW = .55;
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function smooth(t) { return t * t * (3 - 2 * t); }
-  function tw(t) { var n = Math.floor(t / PER), f = clamp((t - n * PER) / MV, 0, 1); return (n * MV + MV * smooth(f)) * SLOW; }
-  function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-  function rgb(str) {
-    str = (str || '').trim();
-    if (str[0] === '#') {
-      if (str.length === 4) str = '#' + str[1] + str[1] + str[2] + str[2] + str[3] + str[3];
-      var n = parseInt(str.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255];
-    }
-    var m = str.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2]] : [128, 128, 128];
-  }
-
-  function World(canvas, spec) {
-    this.c = canvas; this.ctx = canvas.getContext('2d'); this.spec = spec;
-    this.n = spec.n; this.step = 0; this.t0 = 0; this.dur = 1;
-    var N = this.n;
-    this.cx = new Float32Array(N); this.cy = new Float32Array(N); this.ce = new Float32Array(N); this.ca = new Float32Array(N); this.cs = new Float32Array(N);
-    this.fx = new Float32Array(N); this.fy = new Float32Array(N); this.fe = new Float32Array(N); this.fa = new Float32Array(N); this.fs = new Float32Array(N);
-    this.o = { x: 0, y: 0, e: 0, a: 0, s: 1 };
-    this.visible = false; this.running = false; this.started = false;
-    this.colors(); this.resize(true);
-    var self = this;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) {
-        self.visible = en[0].isIntersecting;
-        if (self.visible) { if (!self.started) { self.started = true; self.begin(); } self.kick(); }
-        if (spec.onVisible) spec.onVisible(self.visible);
-      }, { threshold: .15 }).observe(canvas);
-    } else { this.visible = true; this.started = true; this.begin(); }
-    if ('ResizeObserver' in window) new ResizeObserver(function () { self.resize(false); }).observe(canvas.parentNode);
-  }
-  World.prototype.colors = function () {
-    var cs = getComputedStyle(this.c);
-    this.FG = rgb(cs.getPropertyValue('--fg')); this.AC = rgb(cs.getPropertyValue('--acc')); this.A2 = rgb(cs.getPropertyValue('--acc2'));
-    this.draw();
-  };
-  World.prototype.resize = function (first) {
-    var w = this.c.parentNode.clientWidth; if (!w) return;
-    var h = this.spec.height(w);
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (!first && Math.abs(w - this.W) < 1) return;
-    this.W = w; this.H = h; this.c.style.height = h + 'px';
-    this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr); this.dpr = dpr;
-    if (this.spec.layout) this.spec.layout(this);
-    if (!first) { this.settleNow(); }
-  };
-  World.prototype.target = function (i, step, tS) {
-    var o = this.o; o.x = 0; o.y = 0; o.e = 0; o.a = 0; o.s = 1;
-    this.spec.form(i, step, REDUCE ? 2.5 : tS, o, this); return o;
-  };
-  World.prototype.begin = function () {
-    /* first appearance: every point rises into place from just below (no gathering, no burst) */
-    var s = this.spec.first || 0;
-    for (var i = 0; i < this.n; i++) {
-      var o = this.target(i, s, 0);
-      this.cx[i] = o.x; this.cy[i] = o.y + 14; this.ce[i] = o.e; this.ca[i] = 0; this.cs[i] = o.s;
-    }
-    this.go(s);
-  };
-  World.prototype.go = function (step, dur) {
-    for (var i = 0; i < this.n; i++) { this.fx[i] = this.cx[i]; this.fy[i] = this.cy[i]; this.fe[i] = this.ce[i]; this.fa[i] = this.ca[i]; this.fs[i] = this.cs[i]; }
-    this.step = step; this.t0 = performance.now(); this.dur = dur || 1;
-    if (REDUCE) this.settleNow(); else this.kick();
-  };
-  World.prototype.settleNow = function () {
-    for (var i = 0; i < this.n; i++) {
-      var o = this.target(i, this.step, 2.5);
-      this.cx[i] = this.fx[i] = o.x; this.cy[i] = this.fy[i] = o.y; this.ce[i] = this.fe[i] = o.e; this.ca[i] = this.fa[i] = o.a; this.cs[i] = this.fs[i] = o.s;
-    }
-    this.t0 = performance.now() - 1e5; this.draw(); this.kick();
-  };
-  World.prototype.kick = function () {
-    if (REDUCE) { this.draw(); return; }
-    if (this.running || !this.visible) return;
-    this.running = true; var self = this;
-    requestAnimationFrame(function f(now) {
-      if (!self.visible) { self.running = false; return; }
-      var busy = self.frame(now); self.draw();
-      if (busy) requestAnimationFrame(f); else self.running = false;
-    });
-  };
-  World.prototype.frame = function (now) {
-    var tS = (now - this.t0) / 1000, busy = false, d = this.spec.delay, mv = MOVE * this.dur, sp = SPREAD * this.dur;
-    var live = this.spec.live && this.spec.live(this.step);
-    for (var i = 0; i < this.n; i++) {
-      var k = clamp((tS - (d ? d(i, this) * sp : 0)) / mv, 0, 1); if (k < 1) busy = true; k = smooth(k);
-      var o = this.target(i, this.step, tS);
-      this.cx[i] = this.fx[i] + (o.x - this.fx[i]) * k; this.cy[i] = this.fy[i] + (o.y - this.fy[i]) * k;
-      this.ce[i] = this.fe[i] + (o.e - this.fe[i]) * k; this.ca[i] = this.fa[i] + (o.a - this.fa[i]) * k; this.cs[i] = this.fs[i] + (o.s - this.fs[i]) * k;
-    }
-    return busy || live;
-  };
-  World.prototype.draw = function () {
-    var ctx = this.ctx, dpr = this.dpr || 1; if (!ctx || !this.W) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, this.W, this.H);
-    var FG = this.FG, AC = this.AC, A2 = this.A2, R = this.spec.r(this);
-    for (var i = 0; i < this.n; i++) {
-      var a = this.ca[i]; if (a < .01) continue;
-      var e = this.ce[i], c = e >= 0 ? AC : A2, k = Math.abs(e);
-      ctx.fillStyle = 'rgb(' + Math.round(FG[0] + (c[0] - FG[0]) * k) + ',' + Math.round(FG[1] + (c[1] - FG[1]) * k) + ',' + Math.round(FG[2] + (c[2] - FG[2]) * k) + ')';
-      ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(this.cx[i], this.cy[i], R * this.cs[i], 0, 6.2832); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    if (this.spec.overlay) this.spec.overlay(ctx, this);
-  };
-
-  var worlds = [];
-  function make(id, spec) { var c = document.getElementById(id); if (!c) return null; var w = new World(c, spec); worlds.push(w); return w; }
-  function recolor() { worlds.forEach(function (w) { w.colors(); }); }
-  if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', recolor); }
-  new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { worlds.forEach(function (w) { w.draw(); }); });
-
-  /* ---------- hero: six years of childhood, a point for every day ---------- */
-  var MONTHS = 72, DPM = 30;
-  var hero = make('w-hero', {
-    n: MONTHS * DPM,
-    height: function (w) { return Math.round(w * (w < 520 ? .62 : .5)); },
-    layout: function (W) {
-      var labelW = W.W < 520 ? 30 : 44, gap = W.W < 520 ? 3 : 6;
-      W.lab = labelW; W.bw = (W.W - labelW - gap * 11) / 12; W.gap = gap;
-      W.dx = W.bw / 5; W.rowH = (W.H - 6 * 0) / 6; W.dy = Math.min(W.dx, (W.rowH - gap * 1.4) / 6);
-    },
-    r: function (W) { return Math.max(.9, Math.min(W.dx, W.dy) * .3); },
-    first: 0,
-    delay: function (i) { return Math.floor(i / DPM) / MONTHS; },
-    form: function (i, step, tS, o, W) {
-      var m = Math.floor(i / DPM), d = i % DPM, yr = Math.floor(m / 12), mo = m % 12;
-      var bx = W.W - W.lab - (mo + 1) * W.bw - mo * W.gap;   /* RTL: month 1 at the right */
-      o.x = bx + (4 - d % 5 + .5) * W.dx;
-      o.y = yr * W.rowH + (Math.floor(d / 5) + .5) * W.dy + (W.rowH - 6 * W.dy) / 2;
-      var ready = m >= 18 && m < 36, night = m >= 60;
-      o.a = .3; o.e = 0; o.s = 1;
-      if (step >= 1 && ready) { o.e = 1; o.a = .95; o.s = 1.15; }
-      if (step >= 2 && night) { o.e = -1; o.a = .9; o.s = 1.15; }
-      if (W.focus === 'ready' && !ready) o.a = .1;
-      if (W.focus === 'night' && !night) o.a = .1;
-    },
-    overlay: function (ctx, W) {
-      ctx.fillStyle = 'rgb(' + W.FG.join(',') + ')'; ctx.globalAlpha = .55;
-      ctx.font = '600 ' + (W.W < 520 ? 10 : 11.5) + 'px Assistant, "Arial Hebrew", sans-serif';
-      ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-      for (var y = 0; y < 6; y++) ctx.fillText((W.W < 520 ? '' : 'שנה ') + (y + 1), W.W, y * W.rowH + W.rowH / 2);
-      ctx.globalAlpha = 1;
-    }
-  });
-  if (hero) {
-    var heroTimer = null;
-    var seq = function () {
-      if (REDUCE) { hero.go(2); return; }
-      heroTimer = setTimeout(function () { hero.go(1); heroTimer = setTimeout(function () { hero.go(2); }, (MOVE + SPREAD + REST) * 1000); }, (MOVE + SPREAD + REST) * 1000);
-    };
-    var started = false;
-    var obs = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !started) { started = true; seq(); } });
-    obs.observe(hero.c);
-    document.querySelectorAll('.fact[data-band]').forEach(function (b) {
-      function set(on) {
-        document.querySelectorAll('.fact[data-band]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-        if (on) b.setAttribute('aria-pressed', 'true');
-        clearTimeout(heroTimer); hero.focus = on ? b.dataset.band : null; hero.go(2, .3);
-      }
-      b.addEventListener('mouseenter', function () { set(true); });
-      b.addEventListener('mouseleave', function () { set(false); });
-      b.addEventListener('focus', function () { set(true); });
-      b.addEventListener('blur', function () { set(false); });
-      b.addEventListener('click', function () { set(b.getAttribute('aria-pressed') !== 'true'); });
-    });
-  }
-
-  /* ---------- waffles: a point for every child ---------- */
-  function waffle(id, total, lit, cols, maxDx) {
-    var rows = Math.ceil(total / cols);
-    var w = make(id, {
-      n: total,
-      height: function (wd) { var dx = Math.min(wd / cols, maxDx); return Math.round(dx * rows); },
-      layout: function (W) { W.dx = Math.min(W.W / cols, maxDx); },
-      r: function (W) { return Math.max(1.1, W.dx * .3); },
-      delay: function (i) { return i / total; },
-      form: function (i, step, tS, o, W) {
-        var cI = i % cols, rI = Math.floor(i / cols);
-        o.x = W.W - (cI + .5) * W.dx; o.y = (rI + .5) * W.dx;
-        o.a = .32; o.e = 0;
-        if (step >= 1 && i < lit) { o.a = .95; o.e = 1; o.s = 1.12; }
-      }
-    });
-    if (!w) return;
-    var once = false;
-    new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting && !once) { once = true; if (REDUCE) w.go(1); else setTimeout(function () { w.go(1); }, (MOVE + SPREAD) * 1000); }
-    }, { threshold: .4 }).observe(w.c);
-  }
-  waffle('w-taubman', 482, 106, 31, 15);
-  waffle('w-95', 100, 95, 10, 17);
-  waffle('w-25', 100, 25, 10, 17);
-
-  /* ---------- the withholding cycle, drawn in the bowel ---------- */
-  var BOX_W = 400, BOX_H = 300;
-  var raw = [[78, 250], [70, 160], [74, 78], [140, 62], [260, 62], [328, 76], [334, 150], [322, 196], [262, 214], [222, 232], [210, 262], [206, 296]];
-  /* smooth the centreline (Chaikin) and measure it */
-  function chaikin(p, it) { for (var k = 0; k < it; k++) { var q = [p[0]]; for (var i = 0; i < p.length - 1; i++) { var a = p[i], b = p[i + 1]; q.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); } q.push(p[p.length - 1]); p = q; } return p; }
-  var path = chaikin(raw, 4), L = [0];
-  for (var pi = 1; pi < path.length; pi++) L.push(L[pi - 1] + Math.hypot(path[pi][0] - path[pi - 1][0], path[pi][1] - path[pi - 1][1]));
-  var TOT = L[L.length - 1];
-  function at(s) {
-    s = clamp(s, 0, 1) * TOT; var lo = 0, hi = L.length - 1;
-    while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (L[mid] < s) lo = mid; else hi = mid; }
-    var a = path[lo], b = path[hi], f = (s - L[lo]) / ((L[hi] - L[lo]) || 1);
-    var tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty) || 1;
-    return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, tx: tx / tl, ty: ty / tl, nx: -ty / tl, ny: tx / tl };
-  }
-  var MC = .855, MW = .085;                                     /* where the mass sits, and its half-length */
-  function bump(s, w) { var u = (s - MC) / w; return Math.abs(u) >= 1 ? 0 : .5 + .5 * Math.cos(u * Math.PI); }
-  function radius(s, step) {
-    var r = 15;
-    if (step >= 2) r += 5 * bump(s, .13);
-    if (step >= 3) r += 17 * bump(s, .15);
-    var closed = step >= 1 ? 3.5 : 9;                            /* the exit tightens when the child holds */
-    if (s > .955) r = r + (closed - r) * smooth(clamp((s - .955) / .03, 0, 1));
-    return r;
-  }
-  var NW = 1000, NM = 560, NL = 90;
-  var cycle = make('w-cycle', {
-    n: NW + NM + NL,
-    height: function (w) { return Math.round(w * BOX_H / BOX_W); },
-    layout: function (W) { W.k = W.W / BOX_W; },
-    r: function (W) { return Math.max(1, 1.55 * W.k); },
-    delay: function (i) { return i < NW ? (i % 500) / 500 * .6 : .3 + hash(i) * .5; },
-    live: function (step) { return step === 0 || step === 4; },
-    form: function (i, step, tS, o, W) {
-      var k = W.k, p, r;
-      if (i < NW) {                                               /* the wall: two lines of points */
-        var side = i < NW / 2 ? 1 : -1, j = i % (NW / 2), s = (j + hash(i) * .6) / (NW / 2);
-        p = at(s); r = radius(s, step) + (hash(i + 7) - .5) * 1.6;
-        o.x = (p.x + p.nx * r * side) * k; o.y = (p.y + p.ny * r * side) * k;
-        o.a = .72; o.e = 0;
-        if (step >= 3) o.a = .72 - .45 * bump(s, .15);              /* stretched wall loses feeling */
-        if (step === 0 && s > .93) { var ph = tw(tS) % 1.98; o.e = -clamp(1 - Math.abs(ph - 1.5) * 3, 0, 1); }
-        return;
-      }
-      if (i < NW + NM) {                                          /* the stool */
-        var m = i - NW, count = [70, 90, 300, 560, 560][step];
-        var sc, half;
-        if (step === 0) { var f = (tw(tS) / (MV * SLOW)) % 1; sc = .62 + f * .46; half = .035; }
-        else if (step === 1) { sc = .62 + .27 * smooth(clamp(tS / 3.2, 0, 1)); half = .04; }
-        else { sc = MC; half = step === 2 ? .06 : MW; }
-        p = at(Math.min(sc, 1)); r = Math.max(2, radius(Math.min(sc, 1), step) - 3.2);
-        var rr = Math.sqrt((m % count + .5) / count), th = (m % count) * 2.39996;
-        var jit = step >= 2 ? .16 : .3;
-        rr = Math.min(1, rr + (hash(m * 3.1) - .5) * jit * .5); th += (hash(m * 5.7) - .5) * jit;
-        var u = rr * Math.cos(th) * half * TOT, v = rr * Math.sin(th) * r;
-        var ex = sc > 1 ? (sc - 1) * TOT : 0;
-        o.x = (p.x + p.tx * (u + ex) + p.nx * v) * k; o.y = (p.y + p.ty * (u + ex) + p.ny * v) * k;
-        o.e = step >= 2 ? 1 : .75; o.a = m < count ? (step >= 2 ? .95 : .9) : 0; o.s = step >= 2 ? 1.05 : 1;
-        if (step === 0 && sc > 1.04) o.a = Math.max(0, .9 - (sc - 1.04) * 30);
-        return;
-      }
-      var q = i - NW - NM;                                        /* the leak, along the wall and out */
-      if (step < 4) { p = at(.74); o.x = p.x * k; o.y = p.y * k; o.a = 0; o.e = -1; return; }
-      var ph2 = (tw(tS) * .32 + q / NL) % 1, sideL = q % 2 ? 1 : -1;
-      if (ph2 < .72) {
-        var s2 = .74 + ph2 / .72 * .225; p = at(s2); r = radius(s2, 4) - 1.6;
-        o.x = (p.x + p.nx * r * sideL) * k; o.y = (p.y + p.ny * r * sideL) * k; o.a = .95;
-      } else {
-        p = at(1); var fall = (ph2 - .72) / .28;
-        o.x = (p.x + sideL * 2 + (hash(q) - .5) * 6) * k; o.y = (p.y + 4 + fall * 22) * k; o.a = .95 * (1 - fall);
-      }
-      o.e = -1; o.s = 1.05;
-    }
-  });
-  if (cycle) {
-    var btns = [].slice.call(document.querySelectorAll('#cycle-steps button'));
-    var cur = 0, auto = !REDUCE, timer = null;
-    function mark(s) { btns.forEach(function (b, k) { if (k === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
-    function show(s) { cur = s; mark(s); cycle.go(s); }
-    function next() {
-      clearTimeout(timer);
-      if (!auto || !cycle.visible) return;
-      timer = setTimeout(function () { show((cur + 1) % 5); next(); }, (MOVE + SPREAD + REST + (cur === 0 ? 2.4 : 0)) * 1000);
-    }
-    cycle.spec.onVisible = function (v) { if (v) next(); else clearTimeout(timer); };
-    btns.forEach(function (b, k) { b.addEventListener('click', function () { auto = false; clearTimeout(timer); show(k); }); });
-    mark(0);
-    if (REDUCE) { show(4); }
-  }
-})();
-
-/* ---------- settling titles: words rise and settle from 900 to 350, once ---------- */
-(function () {
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  function split(el) {
-    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n, idx = 0;
-    while ((n = walker.nextNode())) nodes.push(n);
-    nodes.forEach(function (t) {
-      var frag = document.createDocumentFragment();
-      t.nodeValue.split(/(\s+)/).forEach(function (part) {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-        var s = document.createElement('span'); s.className = 'w'; s.textContent = part;
-        s.style.transitionDelay = (idx++ * 0.11) + 's'; frag.appendChild(s);
-      });
-      t.parentNode.replaceChild(frag, t);
-    });
-  }
-  var els = [].slice.call(document.querySelectorAll('.settle'));
-  els.forEach(function (el) {
-    var r = el.getBoundingClientRect();
-    split(el);
-    if (r.top > window.innerHeight * .9 || el.closest('details:not([open])')) el.classList.add('pre');
-  });
-  var hero = document.querySelector('h1.settle');
-  if (hero) { hero.classList.add('pre'); requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.remove('pre'); }); }); }
-  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.remove('pre'); }); return; }
-  var io = new IntersectionObserver(function (en) {
-    en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } });
-  }, { threshold: .6 });
-  els.forEach(function (el) { if (el.classList.contains('pre') && el !== hero) io.observe(el); });
-})();
-
-/* ---------- readiness ---------- */
 (function () {
   var form = document.getElementById('readiness');
   var boxes = form.querySelectorAll('input[type=checkbox]');
-  var pips = document.querySelectorAll('#pips i');
+  var bar = document.getElementById('bar');
   var out = document.getElementById('result');
   var KEY = 'gmila-readiness';
 
@@ -1060,17 +546,17 @@ details.more[open] .close-txt { display: inline; }
   function update() {
     var n = 0;
     boxes.forEach(function (b) { if (b.checked) n++; });
-    pips.forEach(function (p, i) { p.classList.toggle('on', boxes[i].checked); });
+    bar.style.width = (n / boxes.length * 100) + '%';
     var msg, cls;
     if (n <= 4) {
       cls = 'low';
-      msg = '<span><strong>' + n + ' מתוך ' + boxes.length + ':</strong> ייתכן שעוד מוקדם. זה זמן טוב להיכרות: ספרים, סיר בבית בלי דרישות, ושיחה פשוטה על השירותים. בדקו שוב בעוד חודש־חודשיים.</span>';
+      msg = '<strong>' + n + ' מתוך ' + boxes.length + ':</strong> ייתכן שעוד מוקדם. זה זמן טוב להיכרות: ספרים, סיר בבית בלי דרישות, ושיחה פשוטה על השירותים. בדקו שוב בעוד חודש־חודשיים.';
     } else if (n <= 8) {
       cls = 'mid';
-      msg = '<span><strong>' + n + ' מתוך ' + boxes.length + ':</strong> מופיעים סימני מוכנות. אפשר להתחיל בשלבים 1–2: ישיבות קצרות על הסיר בזמנים קבועים, ולראות איך הילד מגיב.</span>';
+      msg = '<strong>' + n + ' מתוך ' + boxes.length + ':</strong> מופיעים סימני מוכנות. אפשר להתחיל בשלבים 1–2: ישיבות קצרות על הסיר בזמנים קבועים, ולראות איך הילד מגיב.';
     } else {
       cls = 'high';
-      msg = '<span><strong>' + n + ' מתוך ' + boxes.length + ':</strong> נראה שהילד מוכן. בחרו כמה ימים רגועים בבית ונסו להוריד חיתול ביום. אם יש התנגדות חזקה, קחו הפסקה ונסו שוב בהמשך.</span>';
+      msg = '<strong>' + n + ' מתוך ' + boxes.length + ':</strong> נראה שהילד מוכן. בחרו כמה ימים רגועים בבית ונסו להוריד חיתול ביום. אם יש התנגדות חזקה, קחו הפסקה ונסו שוב בהמשך.';
     }
     out.className = 'result ' + cls;
     out.innerHTML = msg;
@@ -1083,8 +569,6 @@ details.more[open] .close-txt { display: inline; }
   load();
   update();
 })();
-
-/* ---------- chapter: links open it ---------- */
 (function () {
   var more = document.getElementById('encopresis-more');
   function openIfLinked() { if (location.hash === '#encopresis') more.open = true; }
@@ -1094,8 +578,6 @@ details.more[open] .close-txt { display: inline; }
   window.addEventListener('hashchange', openIfLinked);
   openIfLinked();
 })();
-
-/* ---------- private feedback (Netlify Forms) ---------- */
 (function () {
   var f = document.querySelector('form.feedback');
   var st = f.querySelector('.form-status');
@@ -1118,8 +600,6 @@ details.more[open] .close-txt { display: inline; }
     }).then(function () { btn.disabled = false; });
   });
 })();
-
-/* ---------- public comments (Netlify Functions) ---------- */
 (function () {
   var sec = document.getElementById('comments');
   var list = document.getElementById('comment-list');
