@@ -156,6 +156,16 @@ a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-rad
 .article-head .title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
 .article-head .by { font-size: 1rem; color: var(--muted); line-height: 1.5; }
 
+/* collapsible article chapter */
+details.more { background: none; border: 0; padding: 0; }
+details.more > summary { align-self: flex-start; display: inline-flex; gap: .5rem; align-items: center; background: var(--accent); color: var(--bg); border-radius: 10px; padding: .6rem 1.1rem; font-size: 1rem; width: fit-content; }
+details.more > summary::before { content: "▾"; background: none; color: inherit; padding: 0; font-size: 1rem; letter-spacing: 0; transition: transform .2s ease; }
+details.more[open] > summary::before { transform: rotate(180deg); }
+details.more .close-txt, details.more[open] .open-txt { display: none; }
+details.more[open] .close-txt { display: inline; }
+.more-body { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
+@media (prefers-reduced-motion: reduce) { details.more > summary::before { transition: none; } }
+
 .callout { background: var(--sun-soft); border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; }
 .note { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.25rem; }
 
@@ -332,6 +342,10 @@ a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-rad
     <span class="title">אנקופרסיס: טיפול התנהגותי משולב בהתערבויות רפואיות, אסטרטגיות והתייחסותיות</span>
     <span class="by">ד"ר אסתר כהן · מתוך הספר "טיפול קוגניטיבי התנהגותי בילדים ומתבגרים: גישה אינטגרטיבית" (פרובוק, 2011)</span>
   </div>
+  <p>כשילד מתאפק לאורך זמן, הקקי מצטבר במעי ועלול להתחיל לדלוף לתחתונים. הפרק מסביר למה זה קורה, איך מזהים את זה, איך מטפלים, ומה ההורים יכולים לעשות.</p>
+  <details class="more" id="encopresis-more">
+    <summary><span class="open-txt">לקריאת הפרק המלא</span><span class="close-txt">לסגירת הפרק</span></summary>
+    <div class="more-body">
   <p><strong>אנקופרסיס</strong> הוא מצב שבו ילד מעל גיל 4 מוציא צואה במקומות לא מתאימים, בדרך כלל בתחתונים, לפחות פעם בחודש במשך שלושה חודשים. זה שכיח יותר משנהוג לחשוב: כ־1%–2% מבני ה־5, יותר בנים מבנות, וכנראה יותר בפועל, כי משפחות רבות מסתירות את זה. מכיוון שגנים רבים מצפים לילד "נקי" כבר בגיל 3–4, כדאי לפנות לעזרה כבר מגיל 3 ולא לחכות שהבעיה תתקבע.</p>
 
   <h3>מעגל ההתאפקות</h3>
@@ -413,6 +427,8 @@ a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-rad
   </div>
 
   <p class="source">כאן מסתיים המידע מתוך המאמר. מקור מלא: ד"ר אסתר כהן, "אנקופרסיס: טיפול התנהגותי משולב בהתערבויות רפואיות, אסטרטגיות והתייחסותיות". בתוך: נ' מור, י' מאיירז וא' שכטמן־גלבוע (עורכים), <em>טיפול קוגניטיבי התנהגותי בילדים ומתבגרים: גישה אינטגרטיבית</em>. פרובוק, 2011.</p>
+    </div>
+  </details>
 </section>
 
 <section>
@@ -494,6 +510,15 @@ a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-rad
   });
   load();
   update();
+})();
+(function () {
+  var more = document.getElementById('encopresis-more');
+  function openIfLinked() { if (location.hash === '#encopresis') more.open = true; }
+  document.querySelectorAll('a[href="#encopresis"]').forEach(function (a) {
+    a.addEventListener('click', function () { more.open = true; });
+  });
+  window.addEventListener('hashchange', openIfLinked);
+  openIfLinked();
 })();
 </script>
 </body>
