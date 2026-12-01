@@ -269,6 +269,7 @@ details.more[open] .close-txt { display: inline; }
       <div class="opts">
         <label class="opt"><input type="radio" name="stage" id="stage-notyet" value="notyet"><span>עוד לא התחלנו</span></label>
         <label class="opt"><input type="radio" name="stage" id="stage-started" value="started"><span>התחלנו, עדיין עם חיתול חלק מהזמן</span></label>
+        <label class="opt"><input type="radio" name="stage" id="stage-misses" value="misses"><span>התחלנו, אבל יש הרבה פספוסים</span></label>
         <label class="opt"><input type="radio" name="stage" id="stage-daydry" value="daydry"><span>יבש ביום, לא בלילה</span></label>
         <label class="opt"><input type="radio" name="stage" id="stage-regressed" value="regressed"><span>היה גמול וחזר אחורה</span></label>
       </div>
@@ -800,6 +801,7 @@ details.more[open] .close-txt { display: inline; }
     /* where they are */
     if (a.stage === 'notyet') { if (a.age === 'u2') add('young'); else { add('ready'); add('start'); } }
     if (a.stage === 'started') add('start');
+    if (a.stage === 'misses') { add('accidents'); add('helps'); }
     if (!out.length) { add('start'); add('helps'); }
     return out.slice(0, 4);
   }
