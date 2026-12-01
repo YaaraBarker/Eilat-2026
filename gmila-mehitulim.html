@@ -42,6 +42,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--bg); color: var(--fg);
@@ -181,6 +182,17 @@ details.more[open] .close-txt { display: inline; }
 .form-status.ok { background: var(--good-soft); }
 .form-status.err { background: var(--warn-soft); }
 .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* public comments */
+.comment-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+.comment { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+.comment-head { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.comment-head b { font-family: var(--font-display); }
+.comment-head time { font-size: .9rem; color: var(--muted); }
+.comment p { white-space: pre-line; overflow-wrap: anywhere; font-size: 1.02rem; }
+.comment-reply { background: var(--accent-soft); border-radius: 10px; padding: .6rem .9rem; margin-top: .3rem; }
+.comment-reply b { font-family: var(--font-display); font-size: .9rem; color: var(--accent); }
+.comments-empty { color: var(--muted); }
 
 .callout { background: var(--sun-soft); border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; }
 .note { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.25rem; }
@@ -494,9 +506,16 @@ details.more[open] .close-txt { display: inline; }
 <section id="comments" hidden>
   <span class="eyebrow">שיח בין הורים</span>
   <h2>תגובות</h2>
-  <p>כאן התגובות גלויות לכל מי שנכנס לאתר. לא לכתוב פרטים מזהים על הילד. התגובות מופעלות דרך שירות חיצוני (Disqus), ונטענות רק אחרי לחיצה.</p>
-  <button type="button" class="send" id="load-comments">הצגת התגובות</button>
-  <div id="disqus_thread"></div>
+  <p>התגובות כאן גלויות לכל מי שנכנס לאתר, ומתפרסמות אחרי אישור. אל תכתבו פרטים מזהים על הילד.</p>
+  <ol class="comment-list" id="comment-list" aria-live="polite"></ol>
+  <p class="comments-empty" id="comments-empty" hidden>עדיין אין תגובות. אפשר להיות הראשונים.</p>
+  <form class="feedback" id="comment-form">
+    <p class="hp"><label>לא למילוי: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <label class="field"><span>שם לתצוגה <small>(לא חובה)</small></span><input type="text" name="name" maxlength="60" autocomplete="nickname"></label>
+    <label class="field"><span>התגובה</span><textarea name="text" rows="4" required maxlength="2000"></textarea></label>
+    <button type="submit" class="send">פרסום תגובה</button>
+    <div class="form-status" role="status" aria-live="polite"></div>
+  </form>
 </section>
 
 <p class="note">המידע בדף זה הוא כללי ונועד להעשרה ולהדרכת הורים. הוא אינו מחליף אבחון או ייעוץ מקצועי מותאם לילד ולמשפחה.</p>
@@ -582,23 +601,65 @@ details.more[open] .close-txt { display: inline; }
   });
 })();
 (function () {
-  // Disqus short name from disqus.com/admin. Empty = comments section stays hidden.
-  var DISQUS_SHORTNAME = 'gmila';
   var sec = document.getElementById('comments');
-  if (!DISQUS_SHORTNAME || !/netlify\.app$/.test(location.hostname)) return;
-  sec.hidden = false;
-  var btn = document.getElementById('load-comments');
-  btn.addEventListener('click', function () {
-    btn.hidden = true;
-    window.disqus_config = function () {
-      this.page.url = 'https://gmila-mehitulim.netlify.app/';
-      this.page.identifier = 'gmila-mehitulim';
-      this.language = 'he';
-    };
-    var d = document.createElement('script');
-    d.src = 'https://' + DISQUS_SHORTNAME + '.disqus.com/embed.js';
-    d.setAttribute('data-timestamp', String(+new Date()));
-    document.body.appendChild(d);
+  var list = document.getElementById('comment-list');
+  var empty = document.getElementById('comments-empty');
+  var f = document.getElementById('comment-form');
+  var st = f.querySelector('.form-status');
+  var btn = f.querySelector('.send');
+  var fmt = new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function render(items) {
+    list.textContent = '';
+    empty.hidden = items.length > 0;
+    items.forEach(function (c) {
+      var li = el('li', 'comment');
+      var head = el('div', 'comment-head');
+      head.appendChild(el('b', null, c.name));
+      head.appendChild(el('time', null, fmt.format(new Date(c.date))));
+      li.appendChild(head);
+      li.appendChild(el('p', null, c.text));
+      if (c.reply) {
+        var r = el('div', 'comment-reply');
+        r.appendChild(el('b', null, 'תגובת האתר'));
+        r.appendChild(el('p', null, c.reply));
+        li.appendChild(r);
+      }
+      list.appendChild(li);
+    });
+  }
+
+  fetch('/api/comments').then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (items) {
+    sec.hidden = false;
+    render(items);
+  }).catch(function () { /* no comments service here (e.g. preview): keep the section hidden */ });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(f);
+    btn.disabled = true; st.className = 'form-status'; st.textContent = '';
+    fetch('/api/comments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: fd.get('name'), text: fd.get('text'), website: fd.get('website') })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      f.reset();
+      st.className = 'form-status ok';
+      st.textContent = 'תודה! התגובה התקבלה ותופיע כאן אחרי אישור.';
+    }).catch(function () {
+      st.className = 'form-status err';
+      st.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב בעוד רגע.';
+    }).then(function () { btn.disabled = false; });
   });
 })();
 </script>
