@@ -166,6 +166,22 @@ details.more[open] .close-txt { display: inline; }
 .more-body { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
 @media (prefers-reduced-motion: reduce) { details.more > summary::before { transition: none; } }
 
+/* feedback form */
+.feedback { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.feedback .field { display: flex; flex-direction: column; gap: .35rem; font-size: 1rem; }
+.feedback .field span { font-family: var(--font-display); font-weight: 500; }
+.feedback .field small { color: var(--muted); font-weight: 400; }
+.feedback input, .feedback textarea { font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .8rem; width: 100%; }
+.feedback textarea { resize: vertical; min-height: 7rem; }
+.feedback input:focus-visible, .feedback textarea:focus-visible, .send:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.send { align-self: flex-start; font: inherit; font-family: var(--font-display); font-weight: 700; font-size: 1rem; background: var(--accent); color: var(--bg); border: 0; border-radius: 10px; padding: .6rem 1.5rem; cursor: pointer; }
+.send[disabled] { opacity: .6; cursor: wait; }
+.form-status:empty { display: none; }
+.form-status { border-radius: 10px; padding: .8rem 1rem; font-size: 1rem; }
+.form-status.ok { background: var(--good-soft); }
+.form-status.err { background: var(--warn-soft); }
+.hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
 .callout { background: var(--sun-soft); border-radius: 14px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; }
 .note { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.25rem; }
 
@@ -460,6 +476,29 @@ details.more[open] .close-txt { display: inline; }
   </div>
 </section>
 
+<section id="feedback">
+  <span class="eyebrow">נשמח לשמוע</span>
+  <h2>שאלה, הערה או סיפור משלכם</h2>
+  <p>ההודעה מגיעה רק אלינו ולא מתפרסמת באתר.</p>
+  <form class="feedback" name="feedback" method="POST" data-netlify="true" netlify-honeypot="website" action="/gmila-mehitulim.html">
+    <input type="hidden" name="form-name" value="feedback">
+    <p class="hp"><label>לא למילוי: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <label class="field"><span>שם <small>(לא חובה)</small></span><input type="text" name="name" autocomplete="name" maxlength="80"></label>
+    <label class="field"><span>מייל לחזרה <small>(לא חובה)</small></span><input type="email" name="email" autocomplete="email" dir="ltr" maxlength="120"></label>
+    <label class="field"><span>ההודעה</span><textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+    <button type="submit" class="send">שליחה</button>
+    <div class="form-status" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<section id="comments" hidden>
+  <span class="eyebrow">שיח בין הורים</span>
+  <h2>תגובות</h2>
+  <p>כאן התגובות גלויות לכל מי שנכנס לאתר. לא לכתוב פרטים מזהים על הילד. התגובות מופעלות דרך שירות חיצוני (Disqus), ונטענות רק אחרי לחיצה.</p>
+  <button type="button" class="send" id="load-comments">הצגת התגובות</button>
+  <div id="disqus_thread"></div>
+</section>
+
 <p class="note">המידע בדף זה הוא כללי ונועד להעשרה ולהדרכת הורים. הוא אינו מחליף אבחון או ייעוץ מקצועי מותאם לילד ולמשפחה.</p>
 
 </main>
@@ -519,6 +558,48 @@ details.more[open] .close-txt { display: inline; }
   });
   window.addEventListener('hashchange', openIfLinked);
   openIfLinked();
+})();
+(function () {
+  var f = document.querySelector('form.feedback');
+  var st = f.querySelector('.form-status');
+  var btn = f.querySelector('.send');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true; st.className = 'form-status'; st.textContent = '';
+    fetch(f.getAttribute('action'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(f)).toString()
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      f.reset();
+      st.className = 'form-status ok';
+      st.textContent = 'תודה! ההודעה נשלחה.';
+    }).catch(function () {
+      st.className = 'form-status err';
+      st.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב בעוד רגע.';
+    }).then(function () { btn.disabled = false; });
+  });
+})();
+(function () {
+  // Disqus short name from disqus.com/admin. Empty = comments section stays hidden.
+  var DISQUS_SHORTNAME = '';
+  var sec = document.getElementById('comments');
+  if (!DISQUS_SHORTNAME || !/netlify\.app$/.test(location.hostname)) return;
+  sec.hidden = false;
+  var btn = document.getElementById('load-comments');
+  btn.addEventListener('click', function () {
+    btn.hidden = true;
+    window.disqus_config = function () {
+      this.page.url = 'https://gmila-mehitulim.netlify.app/';
+      this.page.identifier = 'gmila-mehitulim';
+      this.language = 'he';
+    };
+    var d = document.createElement('script');
+    d.src = 'https://' + DISQUS_SHORTNAME + '.disqus.com/embed.js';
+    d.setAttribute('data-timestamp', String(+new Date()));
+    document.body.appendChild(d);
+  });
 })();
 </script>
 </body>
